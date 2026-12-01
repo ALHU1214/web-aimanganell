@@ -2,9 +2,16 @@
    PÁGINA 1 · HERO
    ============================================================ */
 #home { flex: 1 0 auto; }
-.hero-wrap { position: relative; overflow: hidden; min-height: 100vh; }
+.hero-wrap { position: relative; overflow: hidden; overflow: clip; min-height: 100vh; }
 .hero-video { position: absolute; inset: 0; z-index: 0; background: #07100e; }
-.hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* El bloque mide lo que el hero + formulario + «Qué hacemos» (~3000 px). Si el
+   vídeo cubría todo eso, salía ampliado x2,7 y en un portátil solo se veía un
+   cuarto (1-dic-2026). Ahora mide siempre una pantalla y se queda fijo detrás
+   (sticky) mientras se baja por el bloque: escala ~1 en cualquier pantalla. */
+.hero-video video {
+  position: sticky; top: 0; display: block;
+  width: 100%; height: 100vh; object-fit: cover; object-position: center;
+}
 .hero-veil { position: absolute; inset: 0; z-index: 1; background: rgba(7,16,14,.66); pointer-events: none; }
 .hero-grad-x { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,16,14,.55) 0%, rgba(7,16,14,0) 60%); }
 .hero-grad-y { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,16,14,.5) 0%, rgba(7,16,14,0) 55%); }
