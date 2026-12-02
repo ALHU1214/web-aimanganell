@@ -23,6 +23,15 @@ function sinMedicionInterna(): boolean {
     document.body.appendChild(t);
     setTimeout(() => t.remove(), 4000);
   }
+  // Navegadores del equipo que nunca abrieron ?no-medir: se reconocen por su
+  // ID de Clarity (el principio de la cookie _clck, «id|versión|…») y se
+  // marcan solos, sin aviso. Para añadir otro, su ID en minúsculas.
+  const IDS_CLARITY_EQUIPO = ['cko6zw']; // socio (2-dic-2026)
+  try {
+    const clck = document.cookie.split('; ').find((c) => c.startsWith('_clck='));
+    const idClarity = clck ? decodeURIComponent(clck.slice(6)).split('|')[0].toLowerCase() : '';
+    if (IDS_CLARITY_EQUIPO.includes(idClarity) && !q.has('medir')) localStorage.setItem(CLAVE, '1');
+  } catch (e) { /* sin cookies ni almacenamiento: no se puede marcar */ }
   try { return localStorage.getItem(CLAVE) !== '1'; } catch (e) { return true; }
 }
 
