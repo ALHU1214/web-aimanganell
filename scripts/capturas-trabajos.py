@@ -25,6 +25,7 @@ minificar-html.js). Necesita Python con playwright y Pillow.
 import asyncio
 import io
 import pathlib
+import re
 import sys
 
 from PIL import Image
@@ -72,6 +73,14 @@ PERFILES = {
                      is_mobile=True, has_touch=True, ancho_final=1120),
 }
 
+# Contadores de visitas (Cloudflare, Google Analytics, Clarity): no se cargan al capturar
+ANALITICA = re.compile(r"cloudflareinsights\.com|google-analytics\.com|googletagmanager\.com|clarity\.ms")
+
+
+async def bloquear(ruta):
+    await ruta.abort()
+
+
 # Botones de los avisos de cookies: se rechazan para que no salgan en la foto
 BOTONES_COOKIES = ["Rechazar todas", "Rechazar", "Solo esenciales", "Solo necesarias",
                    "Aceptar todas", "Aceptar"]
@@ -95,6 +104,8 @@ async def capturar(navegador, slug, url, nombre, perfil):
     p = dict(perfil)
     ancho_final = p.pop("ancho_final")
     ctx = await navegador.new_context(**p, locale="es-ES")
+    # 7-dic-2026: que las capturas no cuenten como visitas en el contador del cliente
+    await ctx.route(ANALITICA, bloquear)
     pagina = await ctx.new_page()
     await pagina.goto(url, wait_until="load", timeout=60000)
     await pagina.wait_for_timeout(1500)
