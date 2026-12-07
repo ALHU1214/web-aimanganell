@@ -32,6 +32,15 @@ de 57, y un arreglo de colores de los desplegables anulado en producción.
 Flujo: editar en `src/` → `npm run build` → comprobar en local →
 commit de `src/` **y** de `styles.css`/`main.js` (Pages no compila nada).
 
+## Publicación: dos trabajos en `deploy.yml` (7-dic-2026)
+
+`Deploy Pages` prepara la copia en un trabajo (`construir`) y la publica en
+otro (`deploy`), como recomienda GitHub. Con los dos pasos juntos, el 7-dic
+falló tres veces seguidas: deploy-pages buscaba la copia antes de que GitHub
+la registrara («No artifacts named github-pages»). No volver a juntarlos. Si
+un despliegue falla así, no repetir el mismo (sale «Multiple artifacts»):
+lanzar uno nuevo con `gh workflow run deploy.yml --ref master`.
+
 ## Si el pull trae cambios en posts o archivos generados, avisa
 
 Si el `git pull` trae cambios en `blog/posts/`, o en cualquier
@@ -123,6 +132,11 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   saca las dos capturas a `assets/trabajos/`; luego se copia un `<article>`
   de `diseno-web/index.html`, se cambian textos, enlaces e imágenes y se añade
   al índice de arriba. Las instrucciones están también en un comentario del HTML.
+  **Desde el 7-dic-2026 el script no carga los contadores de visitas** (Cloudflare,
+  Google Analytics, Clarity): rehacer capturas no infla las visitas del cliente.
+- **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.es/` (publicada el
+  6-dic) y sus capturas se rehicieron desde ahí con la franja amarilla del
+  horario especial a la vista («que se vea lo de los horarios amarillos»).
 - Sin etiqueta de estado, la descripción dice lo que es cada uno (por ejemplo,
   El Libanés: «la diseñamos por iniciativa propia, sin encargo»). Nunca
   presentar una propuesta como cliente ni poner resultados o cifras que el
