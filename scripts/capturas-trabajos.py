@@ -73,6 +73,13 @@ PERFILES = {
                      is_mobile=True, has_touch=True, ancho_final=1120),
 }
 
+# Lo que no debe salir en la captura de cada proyecto (selectores CSS).
+# 7-dic-2026 (Álvaro): en ELNUBA, sin la franja amarilla de «Horario especial»
+# (días cerrados de esa semana: en el portfolio se quedaría con fechas pasadas).
+OCULTAR = {
+    "elnuba": ["[data-aviso-dias]"],
+}
+
 # Contadores de visitas (Cloudflare, Google Analytics, Clarity): no se cargan al capturar
 ANALITICA = re.compile(r"cloudflareinsights\.com|google-analytics\.com|googletagmanager\.com|clarity\.ms")
 
@@ -119,6 +126,9 @@ async def capturar(navegador, slug, url, nombre, perfil):
                 break
         except Exception:
             pass
+
+    for selector in OCULTAR.get(slug, []):
+        await pagina.add_style_tag(content=f"{selector} {{ display: none !important; }}")
 
     # Bajar poco a poco para que aparezcan las animaciones de entrada
     alto_vista = p["viewport"]["height"]

@@ -135,8 +135,9 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   **Desde el 7-dic-2026 el script no carga los contadores de visitas** (Cloudflare,
   Google Analytics, Clarity): rehacer capturas no infla las visitas del cliente.
 - **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.es/` (publicada el
-  6-dic) y sus capturas se rehicieron desde ahí con la franja amarilla del
-  horario especial a la vista («que se vea lo de los horarios amarillos»).
+  6-dic) y sus capturas se rehicieron desde ahí **sin la franja amarilla del
+  horario especial** («que no se vea… como si no hubiese aviso»): el script la
+  quita con `OCULTAR` (selectores por proyecto), así que sale igual al rehacerlas.
 - Sin etiqueta de estado, la descripción dice lo que es cada uno (por ejemplo,
   El Libanés: «la diseñamos por iniciativa propia, sin encargo»). Nunca
   presentar una propuesta como cliente ni poner resultados o cifras que el
