@@ -134,6 +134,21 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   al índice de arriba. Las instrucciones están también en un comentario del HTML.
   **Desde el 7-dic-2026 el script no carga los contadores de visitas** (Cloudflare,
   Google Analytics, Clarity): rehacer capturas no infla las visitas del cliente.
+- **Orden de los proyectos (9-dic-2026, Álvaro):** 01 ELNUBA, 02 Cristian Noda,
+  03 Salomn, 04 El Libanés. Lo mismo en el índice de arriba, en los números
+  grandes y en el `ItemList` del JSON-LD. Con cuatro no lleva desplegable de
+  «ver más» (Álvaro lo dejó a criterio de Claude): el índice de arriba ya deja
+  saltar a cada uno. Si llega un quinto, valorar esconder los últimos tras un
+  botón (ojo: `trabajos.ts` mide el recorrido de cada proyecto al cargar y
+  habría que volver a medir al abrirlo).
+- **Cristian Noda (9-dic-2026):** proyecto de Doble M que llevó Marco,
+  publicado en `https://cristiannoda.com/` el 4-dic. El trato con Cristian
+  permite enseñarlo como trabajo propio. Lo que pone la descripción sale del
+  Estado del proyecto en Equipo compartido (web, Search Console y Bing, ficha
+  de Google creada). Su logo (`logo-cristian-noda.svg`) no sale de
+  `logos-trabajos.py`: es su propio SVG (`cristiannoda.com/img/logo-noda.svg`)
+  con todo en nuestro azul y sin el fondo negro; se usa también como símbolo
+  del índice.
 - **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.es/` (publicada el
   6-dic) y sus capturas se rehicieron desde ahí **sin la franja amarilla del
   horario especial** («que no se vea… como si no hubiese aviso»): el script la

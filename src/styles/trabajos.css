@@ -66,6 +66,7 @@
 .tr-indice-simbolo { display: flex; align-items: center; justify-content: center; height: 44px; }
 .tr-indice-simbolo img { height: 38px; width: auto; transition: transform .3s ease; }
 .tr-indice-simbolo--elnuba img { height: 44px; }   /* el lápiz es estrecho: algo más alto para pesar igual */
+.tr-indice-simbolo--cristian-noda img { height: 34px; }   /* el cuadrado de NODA, algo más bajo */
 .tr-indice-ir:hover .tr-indice-simbolo img { transform: scale(1.08); }
 .tr-indice-nombre {
   font-weight: 500; letter-spacing: -.5px;
@@ -119,6 +120,9 @@
 .tr-logo--salomn     { --alto: 147px; }
 .tr-logo--el-libanes { --alto: 86px; }
 .tr-logo--elnuba     { --alto: 62px; }
+/* NODA (Cristian Noda): cuadrado con marco, sale de su propio SVG pasado a
+   nuestro azul. Un cuadrado lleno pesa más: algo menos alto que los demás. */
+.tr-logo--cristian-noda { --alto: 80px; }
 
 .tr-nombre {
   margin: 0;
@@ -288,6 +292,7 @@
   .tr-indice-simbolo { grid-row: span 2; height: 40px; }
   .tr-indice-simbolo img { height: 32px; }
   .tr-indice-simbolo--elnuba img { height: 38px; }
+  .tr-indice-simbolo--cristian-noda img { height: 29px; }
   .tr-indice-sector { grid-column: 2; font-size: 14px; }
 
   .tr-proyecto { padding: 76px 0; }
