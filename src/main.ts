@@ -8,7 +8,7 @@ import { initGestionCookies } from './modules/gestion-cookies';
 import { initScrollReveal } from './modules/scroll-reveal';
 import { initMenuMovil } from './modules/menu-movil';
 import { initParticulas } from './modules/particulas';
-import { initTrabajos, initIndiceTrabajos, initTestimonios } from './modules/trabajos';
+import { initTrabajos, initVistaPrevia, initIndiceTrabajos, initTestimonios } from './modules/trabajos';
 import { initPasosAutomatizacion, initFlujoAutomatizacion, initOpcionesAutomatizacion } from './modules/automatizacion';
 import { config } from './config';
 
@@ -32,6 +32,7 @@ import { config } from './config';
   initMenuMovil();
   initParticulas();
   initTrabajos();        // la web de cada recuadro, PC y móvil a la vez
+  initVistaPrevia();     // en el móvil, la web baja sola dentro de su recuadro
   initIndiceTrabajos();  // un enlace con #slug cae en su sitio
   initTestimonios();
   initPasosAutomatizacion();

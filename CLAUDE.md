@@ -118,8 +118,8 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   la vez: `initTrabajos` (`trabajos.ts`) hace que la que mueves arrastre a la
   otra en la misma proporción. En el móvil, el recuadro mide lo que se ve
   (antes era 900 px más alto para que la web pasara sola) y se recorre con el
-  dedo encima. Probado en Chrome y WebKit (rueda dentro y fuera, final de la
-  web, dedo en el móvil). El `<div class="tr-escena">` se queda: es la rejilla
+  dedo encima (esto último cambió el mismo día: ver «vista previa que baja
+  sola»). Probado en Chrome y WebKit (rueda dentro y fuera, final de la web). El `<div class="tr-escena">` se queda: es la rejilla
   de cada proyecto; al añadir uno, copiarlo también.
 - **Borde azul en los dos recuadros (10-dic-2026, Álvaro):** al pasar el ratón
   por el visor se ponen en azul el de PC y el de móvil. El aro de 6 px del
@@ -160,14 +160,17 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   cliente no haya dicho.
 - Estilos en `src/styles/trabajos.css`; el scroll a la vez de las dos
   capturas, en `src/modules/trabajos.ts`.
-- **En el móvil, la web de dentro del recuadro tiene sus proporciones (19-nov-2026,
-  Álvaro: «que no se vea ampliada» y «el recuadro como estaba antes»):** el
-  recuadro sigue a todo el ancho; dentro va una tercera captura, `<slug>-recuadro`
-  (pantalla de 560 × 844, las proporciones del recuadro), con `<picture>` y
-  `<source media="(max-width: 760px)">`. Así la web cabe entera y en pequeño. La
-  de móvil (390) solo se usa en el móvil pequeño del ordenador. No poner el
-  recuadro con forma de móvil (se probó y no era lo que quería). Al añadir un
-  proyecto, copiar también el `<picture>` entero.
+- **En el móvil, vista previa que baja sola (10-dic-2026, Álvaro: el recuadro
+  a todo el ancho que se recorría con el dedo «queda tosco», «demasiado bruto
+  poner la página tal cual, súper grande»):** la misma composición que en el
+  ordenador, en pequeño (PC detrás, móvil delante), y la web baja sola despacio
+  y vuelve a subir, las dos a la vez, solo mientras está en pantalla
+  (`initVistaPrevia`, `trabajos.ts`; con «reducir movimiento», quieta). En el
+  móvil los marcos no tienen scroll: el dedo siempre baja la página y al tocar
+  se abre la web. Sustituye al recuadro a todo el ancho con la captura
+  `<slug>-recuadro` (19-nov), que ya no se usa en el HTML; el script la sigue
+  sacando por si se vuelve atrás. No poner el recuadro con forma de móvil
+  (se probó el 19-nov y no era lo que quería).
 - **Salomn empieza en la carta (19-nov-2026, Álvaro: los platos son lo fuerte
   de su web):** sus capturas van desde «La Carta» hasta el último plato, con la
   barra de su web arriba y todos los platos (hasta `ALTO_ZONA`). Lo hace solo el script (`ZONAS` en

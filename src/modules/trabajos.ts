@@ -67,6 +67,75 @@ export function initTrabajos(): void {
   });
 }
 
+/* ---------- vista previa en el móvil (/diseno-web/) ----------
+   10-dic-2026 (Álvaro: en el móvil, recorrer con el dedo un recuadro a todo
+   el ancho «queda tosco»). En el móvil cada proyecto se ve como en el
+   ordenador, en pequeño, y su web baja sola despacio y vuelve a subir, la de
+   PC y la de móvil a la vez, como un vídeo. Solo se mueve mientras está en
+   pantalla; con «reducir movimiento», quieta arriba. Los marcos no tienen
+   scroll en el móvil (trabajos.css): el dedo baja la página. */
+export function initVistaPrevia(): void {
+  const visores = $$<HTMLElement>('.tr-visor');
+  if (!visores.length || !('animate' in Element.prototype)) return;
+  const movil = window.matchMedia('(max-width: 760px)');
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DURACION = 15000;   // una vuelta: arriba, baja, pausa, sube, pausa
+
+  type Vista = { visor: HTMLElement; anims: Animation[]; enPantalla: boolean; pendiente: number };
+  const vistas: Vista[] = visores.map((visor) => ({ visor, anims: [], enPantalla: false, pendiente: 0 }));
+
+  function montar(v: Vista): void {
+    v.anims.forEach((a) => a.cancel());
+    v.anims = [];
+    if (!movil.matches || quieto.matches) return;
+    v.visor.querySelectorAll<HTMLElement>('.tr-marco').forEach((marco) => {
+      const img = marco.querySelector<HTMLElement>('img');
+      if (!img || !marco.offsetParent) return;
+      marco.scrollTop = 0;
+      const recorrido = img.offsetHeight - marco.clientHeight;
+      if (recorrido <= 0) return;
+      const abajo = `translateY(-${recorrido}px)`;
+      const anim = img.animate([
+        { transform: 'none', offset: 0 },
+        { transform: 'none', offset: .1, easing: 'cubic-bezier(.45, 0, .25, 1)' },
+        { transform: abajo, offset: .64 },
+        { transform: abajo, offset: .74, easing: 'cubic-bezier(.45, 0, .25, 1)' },
+        { transform: 'none', offset: .94 },
+        { transform: 'none', offset: 1 },
+      ], { duration: DURACION, iterations: Infinity });
+      if (!v.enPantalla) anim.pause();
+      v.anims.push(anim);
+    });
+  }
+  // Varias señales seguidas (cargar la imagen, girar el móvil): se monta una vez
+  function remontar(v: Vista): void {
+    cancelAnimationFrame(v.pendiente);
+    v.pendiente = requestAnimationFrame(() => montar(v));
+  }
+
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      const v = vistas.find((x) => x.visor === e.target);
+      if (!v) return;
+      v.enPantalla = e.isIntersecting;
+      v.anims.forEach((a) => (e.isIntersecting ? a.play() : a.pause()));
+    });
+  });
+  const ro = new ResizeObserver((cambios) => {
+    cambios.forEach((c) => {
+      const v = vistas.find((x) => x.visor.contains(c.target));
+      if (v) remontar(v);
+    });
+  });
+  vistas.forEach((v) => {
+    io.observe(v.visor);
+    v.visor.querySelectorAll('.tr-marco, .tr-marco img').forEach((el) => ro.observe(el));
+  });
+  const todas = (): void => vistas.forEach(remontar);
+  movil.addEventListener('change', todas);
+  quieto.addEventListener('change', todas);
+}
+
 /* ---------- testimonios de /diseno-web/ ----------
    26-nov-2026: las cinco estrellas se encienden una a una cuando la
    sección llega a la pantalla, como la nota de Google. Sin JavaScript o

@@ -319,21 +319,20 @@
   .tr-logo { height: calc(var(--alto) * .62); padding-left: 20px; }
   /* Salomn encoge poco: COMIDA AFRICANA no puede bajar de unos 10 px */
   .tr-logo--salomn { height: calc(var(--alto) * .85); }
-  /* 10-dic-2026 (Álvaro): sin scroll obligatorio. Antes el visor era 900 px
-     más alto que el marco y, mientras se bajaba por ese hueco, la web pasaba
-     sola por dentro. Ahora el visor es el marco y la web se recorre con el
-     dedo encima; por fuera, baja la página.
-     19-nov-2026 (Álvaro: «que no se vea ampliada»): el marco ocupa todo el
-     ancho, como siempre, pero dentro va la captura «recuadro» (<source> del
-     <picture>), sacada con una pantalla de sus mismas proporciones (560 × 844):
-     la web cabe entera y en pequeño. La de móvil (390) se veía casi a tamaño
-     real, como si estuvieras dentro de ella. */
-  .tr-visor, .tr-proyecto:nth-of-type(even) .tr-visor { margin-top: 30px; padding: 0; }
-  .tr-marco--escritorio { display: none; }
-  .tr-marco--movil, .tr-proyecto:nth-of-type(even) .tr-marco--movil {
-    position: relative; left: auto; right: auto; width: 100%;
-    aspect-ratio: auto; height: min(66svh, 540px); border-radius: 16px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, .65);
+  /* 10-dic-2026 (Álvaro: el recuadro a todo el ancho que se recorría con el
+     dedo «queda tosco», «demasiado bruto poner la página tal cual, súper
+     grande»). Ahora, la misma composición que en el ordenador en pequeño
+     (PC detrás y móvil delante) y la web baja sola, despacio, por dentro de
+     los dos a la vez (initVistaPrevia, trabajos.ts). Los marcos no tienen
+     scroll propio: el dedo siempre baja la página, y al tocar se abre la web.
+     Sustituye al marco a todo el ancho con la captura «recuadro» (19-nov). */
+  .tr-visor, .tr-proyecto:nth-of-type(even) .tr-visor { margin-top: 32px; padding: 0 24px 34px 0; }
+  .tr-proyecto:nth-of-type(even) .tr-visor { padding: 0 0 34px 24px; }
+  .tr-marco { overflow: hidden; }
+  .tr-marco--escritorio { border-radius: 8px; }
+  .tr-marco--movil {
+    width: 31%; border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .7), 0 0 0 4px #06161d;
   }
   .tr-desc { margin-top: 22px; font-size: 16.5px; }
 
