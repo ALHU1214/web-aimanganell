@@ -273,6 +273,11 @@ blog de `scripts/`. Tamaños medidos cada 5 px de 700 a 1920 px en
 `src/styles/nav.css`: al menos 40 px entre logo y menú. Si se cambia un texto
 del menú, volver a medir.
 
+**El brillo que late del botón CONTACTO se queda (10-dic-2026, Álvaro).** Se le
+enseñó al lado de una versión con halo suave y quieto, y prefirió el actual:
+«como está ahora me gusta más». No volver a proponer quitarlo aunque una
+revisión de diseño lo marque como «brillo de IA».
+
 ## Títulos de pestaña: con guion
 
 *18-nov-2026, Álvaro.* Todos los títulos (`<title>`, `og:title`,
