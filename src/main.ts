@@ -31,7 +31,7 @@ import { config } from './config';
   initScrollReveal();
   initMenuMovil();
   initParticulas();
-  initTrabajos();        // antes que el índice: alarga cada proyecto y así
+  initTrabajos();        // la web de cada recuadro, PC y móvil a la vez
   initIndiceTrabajos();  // un enlace con #slug cae en su sitio
   initTestimonios();
   initPasosAutomatizacion();

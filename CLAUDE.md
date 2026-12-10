@@ -105,29 +105,26 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   proyecto a quien entre con un enlace antiguo con `#slug`. **No volver a
   poner `href="#…"` ni `id` en los proyectos.** Sin `noindex`: la página sigue
   indexada.
-- **En el ordenador, cada proyecto se queda quieto y centrado mientras pasa
-  su web (20-nov-2026, Álvaro: «que se centre en el medio y, al seguir bajando,
-  se scrollee la web sin que scrollee otra cosa, como alargar un poco la
-  página»).** Antes la captura empezaba a moverse en cuanto el marco asomaba
-  y al llegar al centro ya no se veía la portada. Ahora cada `<article>` lleva
-  dentro un `<div class="tr-escena">` (la rejilla) que es sticky y está
-  centrado en la ventana (relleno de 74 px, el alto del menú, para no quedar
-  debajo); el artículo mide una ventana más `--tr-recorrido`, que calcula
-  `trabajos.ts` con lo que baja la captura (1 px de rueda = 1 px de web).
-  Solo donde cabe entero: de 1101 px de ancho con 640 px de alto o más (de 640
-  a 759, número y logo algo menores), y de 761 a 1100 con 960 o más. En
-  ventanas más bajas, en el móvil y con «reducir movimiento», como antes
-  (comprobado igual que la versión anterior). Al añadir un proyecto, copiar
-  también su `tr-escena`.
-  **Mientras está quieto, solo se mueve la web del recuadro** (20-nov-2026,
-  Álvaro: «que no scrollee el fondo ni las partículas ni nada más»): la
-  textura del fondo la pinta una capa fija (`.tr-fondo`, la crea
-  `trabajos.ts`) que baja con la página menos lo que llevan los proyectos
-  quietos, y las partículas se pausan (`.tr-quieto` en `<html>`). Fuera de
-  esos tramos el fondo se ve idéntico al de antes (comparado píxel a píxel).
-  Solo sigue latiendo el botón CONTACTO del menú, como siempre. Si se cambia
-  el fondo de `.fondo-negro body` (legal-modal.css), cambiar también el de
-  `.tr-fondo > div` (trabajos.css).
+- **Sin scroll obligatorio: la web se recorre por dentro de su recuadro
+  (10-dic-2026, Álvaro: «quita el scroll obligatorio… si tienes el ratón
+  encima, que scrollee dentro de la web; si lo tienes por fuera, que scrollee
+  normal, y a la vez el formato PC y el de móvil»).** Sustituye al modo
+  «quieto» del 20-nov (cada proyecto fijo y centrado mientras la página hacía
+  pasar su web, con su capa de fondo `.tr-fondo` y partículas en pausa), que se
+  quitó entero. Ahora cada `.tr-marco` tiene su propio scroll, sin barra a la
+  vista (`trabajos.css`, «capturas»): en el ordenador, con el ratón encima, la
+  rueda baja la web; con el ratón fuera, baja la página; al llegar al final de
+  la web, el siguiente giro sigue con la página. La de PC y la de móvil bajan a
+  la vez: `initTrabajos` (`trabajos.ts`) hace que la que mueves arrastre a la
+  otra en la misma proporción. En el móvil, el recuadro mide lo que se ve
+  (antes era 900 px más alto para que la web pasara sola) y se recorre con el
+  dedo encima. Probado en Chrome y WebKit (rueda dentro y fuera, final de la
+  web, dedo en el móvil). El `<div class="tr-escena">` se queda: es la rejilla
+  de cada proyecto; al añadir uno, copiarlo también.
+- **Borde azul en los dos recuadros (10-dic-2026, Álvaro):** al pasar el ratón
+  por el visor se ponen en azul el de PC y el de móvil. El aro de 6 px del
+  móvil es opaco (`#06161d`) para que, donde tapa al PC, no asome el borde
+  azul del PC por debajo.
 - **Añadir un proyecto:** `python scripts/capturas-trabajos.py <slug> <url>`
   saca las dos capturas a `assets/trabajos/`; luego se copia un `<article>`
   de `diseno-web/index.html`, se cambian textos, enlaces e imágenes y se añade
@@ -139,8 +136,7 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   grandes y en el `ItemList` del JSON-LD. Con cuatro no lleva desplegable de
   «ver más» (Álvaro lo dejó a criterio de Claude): el índice de arriba ya deja
   saltar a cada uno. Si llega un quinto, valorar esconder los últimos tras un
-  botón (ojo: `trabajos.ts` mide el recorrido de cada proyecto al cargar y
-  habría que volver a medir al abrirlo).
+  botón «Ver más trabajos».
 - **Cristian Noda (9-dic-2026):** proyecto de Doble M que llevó Marco,
   publicado en `https://cristiannoda.com/` el 4-dic. El trato con Cristian
   permite enseñarlo como trabajo propio. Lo que pone la descripción sale del
@@ -149,6 +145,11 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   `logos-trabajos.py`: es su propio SVG (`cristiannoda.com/img/logo-noda.svg`)
   con todo en nuestro azul y sin el fondo negro; se usa también como símbolo
   del índice.
+- **Posicionamiento en Google y en IA (10-dic-2026, Álvaro):** también en
+  Salomn y en Cristian Noda (etiqueta, texto y JSON-LD). De Salomn, Álvaro dice
+  que salen de los primeros al buscar comida africana, pero **no se pone así**
+  (ni puesto ni cifra): la descripción dice para qué se hizo («para que salgan
+  cuando alguien busca comida africana en Tenerife, en Google y en ChatGPT»).
 - **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.es/` (publicada el
   6-dic) y sus capturas se rehicieron desde ahí **sin la franja amarilla del
   horario especial** («que no se vea… como si no hubiese aviso»): el script la
@@ -157,8 +158,8 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   El Libanés: «la diseñamos por iniciativa propia, sin encargo»). Nunca
   presentar una propuesta como cliente ni poner resultados o cifras que el
   cliente no haya dicho.
-- Estilos en `src/styles/trabajos.css`; el movimiento de las capturas, en
-  `src/modules/trabajos.ts`.
+- Estilos en `src/styles/trabajos.css`; el scroll a la vez de las dos
+  capturas, en `src/modules/trabajos.ts`.
 - **En el móvil, la web de dentro del recuadro tiene sus proporciones (19-nov-2026,
   Álvaro: «que no se vea ampliada» y «el recuadro como estaba antes»):** el
   recuadro sigue a todo el ancho; dentro va una tercera captura, `<slug>-recuadro`
