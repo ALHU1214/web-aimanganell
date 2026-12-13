@@ -150,8 +150,9 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   que salen de los primeros al buscar comida africana, pero **no se pone así**
   (ni puesto ni cifra): la descripción dice para qué se hizo («para que salgan
   cuando alguien busca comida africana en Tenerife, en Google y en ChatGPT»).
-- **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.es/` (publicada el
-  6-dic) y sus capturas se rehicieron desde ahí **sin la franja amarilla del
+- **ELNUBA (7-dic-2026, Álvaro):** enlaza a `https://elnuba.com/` (dominio
+  principal desde el 13-dic; antes `.es`, que ahora redirige). Sus capturas se
+  rehicieron el 7-dic **sin la franja amarilla del
   horario especial** («que no se vea… como si no hubiese aviso»): el script la
   quita con `OCULTAR` (selectores por proyecto), así que sale igual al rehacerlas.
 - Sin etiqueta de estado, la descripción dice lo que es cada uno (por ejemplo,
