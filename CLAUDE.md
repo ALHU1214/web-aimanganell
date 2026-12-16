@@ -76,7 +76,7 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
 - **Desde el 19-nov-2026 está indexada** (Álvaro): sin `noindex`, en el sitemap
   (`STATIC_PAGES` de `scripts/build-blog.js`) y en `llms.txt`. Es la página para
   las búsquedas de **diseño y desarrollo web en Tenerife y Canarias**: título
-  «Diseño y desarrollo web en Tenerife - AI MANGANELL», y esas palabras en la
+  «Diseño web en Tenerife: páginas web para empresas - AI MANGANELL»; las palabras «diseño y desarrollo web» van en la
   entradilla, el texto del cierre, los `alt` y el JSON-LD (`CollectionPage` +
   `Service`). Ojo: al estar indexada, quien busque «El Libanés» puede dar con ella.
   También dice que posicionamos en IA (19-nov-2026, Álvaro), con palabras de cliente:
@@ -284,7 +284,7 @@ revisión de diseño lo marque como «brillo de IA».
 *18-nov-2026, Álvaro.* Todos los títulos (`<title>`, `og:title`,
 `twitter:title` y el `name` del JSON-LD) separan con guion: `Página - AI MANGANELL`.
 Nunca barra `|` ni punto `·`. La home es la única con la marca delante
-(`AI MANGANELL - Consultoría de IA y ciberseguridad en Canarias`), a propósito.
+(`AI MANGANELL - Consultoría de IA para empresas en Tenerife y Canarias`), a propósito.
 Los posts del blog salen de `scripts/build-blog.js` y `scripts/post-template.html`,
 que ya lo llevan así.
 
@@ -304,10 +304,15 @@ título tienen que **verse** y llevar lo que la gente escribe en Google
   /consultoria/): «Consultoría de IA para empresas en Tenerife y Canarias».
   Título de pestaña: «AI MANGANELL - Consultoría de IA para empresas en
   Tenerife y Canarias».
-- **/consultoria/**: el H1 es la frase pequeña (`h1.p2-kicker`): «Consultoría
-  de IA para pymes que no quieren romper lo que ya funciona». El gancho grande
-  es `<p class="p2-hook">`. Título: «Consultoría de IA para pymes: diagnóstico
-  AI & Cyber AMG™ - AI MANGANELL».
+- **/consultoria/**: el H1 es la frase pequeña (`h1.p2-kicker`): «Diagnóstico
+  de IA para empresas que no quieren romper lo que ya funciona». El gancho grande
+  es `<p class="p2-hook">`. Título: «Diagnóstico de IA para empresas: AI & Cyber
+  AMG™ - AI MANGANELL».
+  *16-dic-2026: antes «Consultoría de IA para pymes…». Fuera «pymes» (norma de
+  Álvaro y datos del planificador, España: «consultoría IA para empresas» 10-100
+  al mes, «para pymes» menos de 10). Y «diagnóstico» en vez de «consultoría»
+  para no pisar a la portada, que ya va a por «consultoría de IA para empresas»
+  (una búsqueda = una página). Medido: el H1 ocupa lo mismo en 360, 390 y 1366 px.*
 - El gancho grande («Sabes que deberías usar IA…») sigue igual, pero es un
   `<p class="hero-hook">`, no un título. No volver a hacerlo H1: dos H1
   confunden a Google.
@@ -315,7 +320,9 @@ título tienen que **verse** y llevar lo que la gente escribe en Google
   /consultoria/ va en «diagnóstico de IA»). El nombre AI & Cyber
   AMG™ sigue en el menú y en /consultoria/.
 - **H2 + tres H3** en la sección `.srv-home`, debajo del formulario:
-  «Consultoría de IA y automatización para pymes» → «Automatización de
+  «Inteligencia artificial y automatización para negocios» (16-dic-2026, antes
+  «Consultoría de IA y automatización para pymes»: sinónimo del H1 en vez de
+  repetirlo, y sin «pymes»; mismo alto en móvil y ordenador) → «Automatización de
   procesos con IA», «Con la seguridad revisada», «Diseño y desarrollo
   web en Tenerife». Filas con línea fina, sin tarjetas ni iconos. Cada una
   enlaza a /consultoria/, /blog/ y /diseno-web/. Textos sacados de
