@@ -36,27 +36,6 @@ Fundador: Álvaro Manganell González.
 - [Diseño web](https://aimanganell.com/diseno-web/): webs, imagen de marca y fichas de Google que
   hemos hecho para negocios de Tenerife, con enlace a cada web en directo.
 - [Contacto](https://aimanganell.com/contacto-aimanganell/): formulario y correo.
-- [Blog](https://aimanganell.com/blog/): artículos sobre automatización con IA y
-  ciberseguridad para empresas: qué automatizar, en qué orden y los errores habituales.
-
-## Artículos
-
-- [Gobierna datos sanitarios con IA en tu empresa](https://aimanganell.com/blog/gobernanza-datos-sanitarios-ia-pyme/):
-  controles, responsabilidades y claves para usar la IA con datos sanitarios de forma segura y legal.
-- [Evita fugas de información en tu empresa](https://aimanganell.com/blog/meta-muse-seguridad-ia-pyme/):
-  cómo evitar que la IA (Meta Muse) filtre información confidencial: datos, accesos y formación del equipo.
-- [Protege el teletrabajo de tu empresa con VPN](https://aimanganell.com/blog/proteccion-teletrabajo-pymes-vpn-segura/):
-  cifrar accesos, limitar permisos y reforzar la ciberseguridad del trabajo en remoto.
-- [Cuánto cuesta implantar agentes de IA](https://aimanganell.com/blog/coste-agentes-ia-pyme/):
-  precios, gastos ocultos y claves para presupuestar agentes de IA en una empresa.
-- [Cómo controlar los riesgos de la IA multiagente en empresas](https://aimanganell.com/blog/riesgos-controles-ia-multiagente-pyme/):
-  riesgos y controles para implantar sistemas de IA multiagente, proteger datos y limitar permisos.
-- [Seguridad de agentes IA en reservas con CRM](https://aimanganell.com/blog/seguridad-agentes-ia-reservas-empresariales/):
-  cómo proteger el CRM, el ERP y la facturación con permisos y aprobaciones.
-- [Agentes IA en reservas hoteleras](https://aimanganell.com/blog/seguridad-reservas-agentes-ia/):
-  protección de los datos de huéspedes y control de acceso en las reservas de un hotel.
-- [Muse Glimmer: automatización local con IA](https://aimanganell.com/blog/muse-glimmer-agentes-ia-locales/):
-  el modelo abierto de Meta que lleva agentes de IA locales al Mac y al PC.
 
 ## Legal
 

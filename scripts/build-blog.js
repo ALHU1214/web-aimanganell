@@ -580,6 +580,12 @@ function renderBlogIndex(indexTemplate, listedPosts) {
   if (itemListSchema) graph.push(itemListSchema);
 
   let html = GENERATED_MARKER + '\n' + indexTemplate;
+  // Sin artículos publicados, el listado no se indexa (y tampoco entra en
+  // el sitemap: ver buildSitemapXml). Una página vacía en Google no aporta.
+  // 21-dic-2026: el blog se vació porque ningún post traía visitas.
+  if (!listedPosts.length) {
+    html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow">\n<link rel="canonical"');
+  }
   html = html.split('{{FILTER_HTML}}').join(filterHtml);
   html = html.split('{{CARDS_HTML}}').join(cardsHtml);
   html = html.split('{{JSONLD}}').join(jsonLdScript(graph));
@@ -610,7 +616,9 @@ function buildSitemapXml(listedPosts) {
     url: p.url,
     lastmod: (gitLastModifiedISO(p.relPath.split(path.sep).join('/')) || '').slice(0, 10)
   }));
-  urls.push({ url: `${SITE_URL}/blog/`, lastmod: new Date().toISOString().slice(0, 10) });
+  if (listedPosts.length) {
+    urls.push({ url: `${SITE_URL}/blog/`, lastmod: new Date().toISOString().slice(0, 10) });
+  }
   listedPosts.forEach(p => {
     urls.push({ url: `${SITE_URL}/blog/${p.data.slug}/`, lastmod: p.dateModified.slice(0, 10) });
   });
@@ -772,7 +780,7 @@ function build() {
   console.log(`✓ blog/index.html  (${listedPosts.length} post(s) listados)`);
 
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemapXml(listedPosts), 'utf8');
-  console.log(`✓ sitemap.xml  (${STATIC_PAGES.length + 1 + listedPosts.length} URLs)`);
+  console.log(`✓ sitemap.xml  (${STATIC_PAGES.length + (listedPosts.length ? 1 : 0) + listedPosts.length} URLs)`);
 
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), buildRobotsTxt(), 'utf8');
   console.log('✓ robots.txt');

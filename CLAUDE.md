@@ -266,7 +266,9 @@ estado final.
 
 ## Menú (22-nov-2026, Álvaro)
 
-**AUTOMATIZACIÓN · AI & CYBER AMG™ · DISEÑO WEB · BLOG · CONTACTO.** Sin HOME:
+**AUTOMATIZACIÓN · AI & CYBER AMG™ · DISEÑO WEB · CONTACTO.** BLOG está fuera
+desde el 21-dic-2026 mientras el blog esté vacío (ver «Blog» más abajo); vuelve
+entre DISEÑO WEB y CONTACTO con el primer artículo. Sin HOME:
 el logo lleva a la portada. Automatización va primero porque es lo que busca
 el cliente y lleva al diagnóstico (Álvaro: «que primero vaya automatización y
 que eso dé pie a mi diagnóstico»). El nombre AI & Cyber AMG™ se queda en el
@@ -325,8 +327,9 @@ título tienen que **verse** y llevar lo que la gente escribe en Google
   «Consultoría de IA y automatización para pymes»: sinónimo del H1 en vez de
   repetirlo, y sin «pymes»; mismo alto en móvil y ordenador) → «Automatización de
   procesos con IA», «Con la seguridad revisada», «Diseño y desarrollo
-  web en Tenerife». Filas con línea fina, sin tarjetas ni iconos. Cada una
-  enlaza a /consultoria/, /blog/ y /diseno-web/. Textos sacados de
+  web en Tenerife». Filas con línea fina, sin tarjetas ni iconos. Enlazan a
+  /automatizacion-procesos-ia/, /consultoria/ y /diseno-web/ (la del medio llevaba
+  al blog hasta el 21-dic-2026). Textos sacados de
   /consultoria/ y `llms.txt`: no añadir promesas ni cifras que no estén allí.
 - Estilos en `src/styles/hero.css`.
 
@@ -364,3 +367,46 @@ guarda las vistas previas y las imágenes ya vistas y no se entera del cambio.
 completo, con `https://`, y esperar a que aparezca el recuadro con la imagen
 antes de darle a enviar. Escrito como `aimanganell.com/diseno-web/` (sin
 `https://`) o enviado antes de que cargue, WhatsApp manda solo el texto.
+
+## Blog: vaciado el 21-dic-2026 y cómo se hace a partir de ahora
+
+Álvaro: «borrar lo que no esté aportando y empezar a hacerlo bien». Datos:
+
+- **Search Console** (16 meses; hay datos del 10-ago al 19-dic-2026): los 10
+  artículos juntos, **3 clics y 380 impresiones**. Ninguna búsqueda de alguien que
+  pueda contratar: la que más, «seguridad web reservas», 25 impresiones en el
+  puesto 78.
+- **Analytics** (1-ago a 20-dic-2026): de 3 a 5 personas por artículo.
+- Eran artículos de n8n sacados de noticias (Meta Muse, Muse Glimmer, IA
+  multiagente…), la mitad de ciberseguridad (que no se posiciona) y con «pyme» en
+  la dirección. Ninguno valía la pena reescribirlo: se quitaron **los 10**.
+
+Qué se hizo: los `.post`, sus portadas y sus páginas, a la Papelera (también siguen
+en el historial de git, en el commit anterior al que los quita). Con el blog vacío,
+`build-blog.js` pone `noindex` al listado y lo saca del sitemap. BLOG fuera del
+menú (salvo en las dos plantillas del blog), y fuera los enlaces al blog de la
+portada (la fila «Con la seguridad revisada» lleva ahora a /consultoria/), de
+/gracias/ («Mientras tanto») y de `llms.txt`. Página `404.html` nueva: los
+artículos viejos seguían en Google y llevaban a la página de error de GitHub, en
+inglés; ahora llevan a una nuestra con lo que hacemos (rutas absolutas, `noindex`).
+
+**Con el primer artículo bueno:** volver a poner `<a href="/blog/" class="nav-link">BLOG</a>`
+entre DISEÑO WEB y CONTACTO en todas las páginas (y medir el menú de 700 a 1920 px),
+el enlace en `llms.txt` y, si encaja, la tarjeta de /gracias/. Cambiar también la
+descripción de `scripts/blog-index-template.html`, que todavía habla de
+ciberseguridad.
+
+**Cómo se hace a partir de ahora** (cada artículo tiene que cumplir todo):
+
+1. Responde a **una búsqueda real** que haría alguien que puede contratar, con
+   volumen comprobado en el planificador de Google Ads. Nada de noticias.
+2. Del enfoque: IA y automatización para empresas, o diseño web en Tenerife. No
+   ciberseguridad (decisión del 22-nov-2026).
+3. Lleva **algo real de Álvaro**: un caso, una cifra o una captura que se pueda
+   enseñar. Sin eso, no se publica (es el `[PENDIENTE` que ya deja n8n).
+4. Enlaza a la página de servicio que le toca y no compite con ella (una búsqueda,
+   una página).
+5. Sin «pyme» ni «pymes» en título, dirección ni texto.
+6. Se mide en el análisis mensual del día 16
+   (`../aeo/clientes/aimanganell/seguimiento-mensual-INTERNA.md`). Si a los tres
+   meses no sale por su búsqueda, se reescribe o se quita.
