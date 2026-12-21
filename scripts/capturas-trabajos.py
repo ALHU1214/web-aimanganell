@@ -73,6 +73,16 @@ PERFILES = {
                      is_mobile=True, has_touch=True, ancho_final=1120),
 }
 
+# Ancho de ventana propio para la foto de ordenador (en vez de 1440). Se saca a
+# doble resolución y se reduce a 1200, así que sale igual de nítida.
+# 21-dic-2026 (Álvaro: «la vista previa de Salomn está corrida a la derecha»):
+# a 1440 la carta de Salomn deja 184 px negros a cada lado y el móvil de
+# delante tapa justo la parte derecha (precio y tercera columna). A 1200 sigue
+# en tres columnas y el margen baja a 64 px, como el resto de proyectos.
+ANCHO_ESCRITORIO = {
+    "salomn": 1200,
+}
+
 # Lo que no debe salir en la captura de cada proyecto (selectores CSS).
 # 7-dic-2026 (Álvaro): en ELNUBA, sin la franja amarilla de «Horario especial»
 # (días cerrados de esa semana: en el portfolio se quedaría con fechas pasadas).
@@ -110,6 +120,9 @@ QUITAR_FIJOS = """
 async def capturar(navegador, slug, url, nombre, perfil):
     p = dict(perfil)
     ancho_final = p.pop("ancho_final")
+    if nombre == "escritorio" and slug in ANCHO_ESCRITORIO:
+        p["viewport"] = {"width": ANCHO_ESCRITORIO[slug], "height": 900}
+        p["device_scale_factor"] = 2
     ctx = await navegador.new_context(**p, locale="es-ES")
     # 7-dic-2026: que las capturas no cuenten como visitas en el contador del cliente
     await ctx.route(ANALITICA, bloquear)

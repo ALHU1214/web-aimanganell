@@ -172,7 +172,7 @@ guardada: no borrarlo. Las carpetas y nombres internos (`assets/trabajos/`,
   `<slug>-recuadro` (19-nov), que ya no se usa en el HTML; el script la sigue
   sacando por si se vuelve atrás. No poner el recuadro con forma de móvil
   (se probó el 19-nov y no era lo que quería).
-- **Capturas rehechas el 16-dic-2026 (Álvaro: «actualiza salomn… y elnuba»):** Salomn ya con «Reservar», idiomas y logo verde (su carta es algo más larga: 1200 × 1737 y 780 × 4092, puestos en el HTML); ELNUBA con «Mayorista de papelería en Tenerife» y el móvil compacto. Mirado en Chrome y WebKit.
+- **Capturas rehechas el 16-dic-2026 (Álvaro: «actualiza salomn… y elnuba»):** Salomn ya con «Reservar», idiomas y logo verde (su carta es algo más larga: 1200 × 2084 y 780 × 4092, puestos en el HTML). **21-dic-2026 (Álvaro: «la vista previa de Salomn está corrida a la derecha»):** su foto de ordenador se saca con ventana de 1200 px en vez de 1440 (`ANCHO_ESCRITORIO` en `scripts/capturas-trabajos.py`): a 1440 su carta dejaba 184 px negros a cada lado y el móvil de delante tapaba el precio y la tercera columna; ELNUBA con «Mayorista de papelería en Tenerife» y el móvil compacto. Mirado en Chrome y WebKit.
 - **Salomn empieza en la carta (19-nov-2026, Álvaro: los platos son lo fuerte
   de su web):** sus capturas van desde «La Carta» hasta el último plato, con la
   barra de su web arriba y todos los platos (hasta `ALTO_ZONA`). Lo hace solo el script (`ZONAS` en
