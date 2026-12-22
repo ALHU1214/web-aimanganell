@@ -1,0 +1,354 @@
+<!-- GENERADO POR scripts/build-blog.js — NO EDITAR A MANO -->
+<!DOCTYPE html>
+<html lang="es" class="fondo-negro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué procesos automatizar en una empresa - AI MANGANELL</title>
+<meta name="description" content="Qué procesos se pueden automatizar en una empresa y en qué orden, con un caso real: el diagnóstico de una empresa mayorista de Tenerife.">
+<meta name="keywords" content="qué procesos se pueden automatizar en una empresa">
+<link rel="canonical" href="https://aimanganell.com/blog/que-procesos-automatizar-empresa/">
+<link rel="icon" type="image/png" href="../../assets/favicon-am.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="cover.jpg" imagesrcset="cover-480.webp 480w, cover-960.webp 960w, cover-1600.webp 1600w" imagesizes="(max-width: 760px) calc(100vw - 32px), 700px" fetchpriority="high">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://region1.google-analytics.com">
+<link rel="stylesheet" href="../../styles.css?v=906879ff">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI MANGANELL">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://aimanganell.com/blog/que-procesos-automatizar-empresa/">
+<meta property="og:title" content="Qué procesos automatizar en una empresa">
+<meta property="og:description" content="Qué procesos se pueden automatizar en una empresa y en qué orden, con un caso real: el diagnóstico de una empresa mayorista de Tenerife.">
+<meta property="og:image" content="https://aimanganell.com/blog/que-procesos-automatizar-empresa/cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Facturas, presupuestos y albaranes que vuelan en desorden y acaban en una fila ordenada, con la primera factura en azul">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qué procesos automatizar en una empresa">
+<meta name="twitter:description" content="Qué procesos se pueden automatizar en una empresa y en qué orden, con un caso real: el diagnóstico de una empresa mayorista de Tenerife.">
+<meta name="twitter:image" content="https://aimanganell.com/blog/que-procesos-automatizar-empresa/cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://aimanganell.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://aimanganell.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Qué procesos se pueden automatizar en una empresa (y por cuál empezar)",
+          "item": "https://aimanganell.com/blog/que-procesos-automatizar-empresa/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://aimanganell.com/blog/que-procesos-automatizar-empresa/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://aimanganell.com/blog/que-procesos-automatizar-empresa/"
+      },
+      "headline": "Qué procesos se pueden automatizar en una empresa (y por cuál empezar)",
+      "description": "Qué procesos se pueden automatizar en una empresa y en qué orden, con un caso real: el diagnóstico de una empresa mayorista de Tenerife.",
+      "image": [
+        "https://aimanganell.com/blog/que-procesos-automatizar-empresa/cover.jpg",
+        "https://aimanganell.com/blog/que-procesos-automatizar-empresa/cover-4x3.jpg",
+        "https://aimanganell.com/blog/que-procesos-automatizar-empresa/cover-1x1.jpg"
+      ],
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Álvaro Manganell González",
+        "url": "https://aimanganell.com/",
+        "jobTitle": "Fundador",
+        "sameAs": [
+          "https://www.linkedin.com/in/alvaromanganell"
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "@id": "https://aimanganell.com/#organization",
+          "name": "AI MANGANELL",
+          "url": "https://aimanganell.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://aimanganell.com/assets/logos/horizontal-x.png",
+            "width": 657,
+            "height": 112
+          }
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://aimanganell.com/#organization",
+        "name": "AI MANGANELL",
+        "url": "https://aimanganell.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://aimanganell.com/assets/logos/horizontal-x.png",
+          "width": 657,
+          "height": 112
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Hace falta inteligencia artificial para automatizar procesos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No siempre. En el caso que contamos aquí, las cuatro primeras automatizaciones son reglas sencillas, sin IA. La IA entra después, donde aporta: un buscador de artículos que entiende descripciones que no son exactas y borradores de respuesta a las reseñas de Google."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay que cambiar de programa de gestión para automatizar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No necesariamente. Todo lo que se propuso en este caso funciona al lado de su programa actual, sin cambiarlo y sin que el equipo tenga que trabajar de otra forma."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por dónde empiezo si no sé qué automatizar en mi empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por dibujar cómo se trabaja hoy, proceso a proceso, y apuntar dónde se pierde el tiempo. Con eso delante se ve qué automatizar, qué no y en qué orden. Es lo que hace el diagnóstico AI & Cyber AMG™."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/logos/horizontal-x.webp" srcset="../../assets/logos/horizontal-x-240.webp 1x, ../../assets/logos/horizontal-x.webp 2x" alt="AI MANGANELL" width="469" height="80">
+  </a>
+  <button type="button" class="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="/automatizacion-procesos-ia/" class="nav-link">AUTOMATIZACIÓN</a>
+    <a href="/consultoria/" class="nav-link">AI &amp; CYBER AMG™</a>
+    <a href="/diseno-web/" class="nav-link">DISEÑO WEB</a>
+    <a href="/blog/" class="nav-link">BLOG</a>
+    <a href="/contacto-aimanganell/" class="nav-cta">CONTACTO</a>
+  </div>
+</nav>
+
+<main class="post-page">
+  <div class="post-wrap">
+
+    <!-- ============ CABECERA ============ -->
+    <article>
+      <header class="post-header">
+        <h1>Qué procesos se pueden automatizar en una empresa (y por cuál empezar)</h1>
+        <p class="post-meta">
+          <time datetime="2026-12-22">22 de diciembre de 2026</time>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>4 min de lectura</span>
+        </p>
+      </header>
+
+      <figure class="post-cover">
+        <img src="cover.jpg" srcset="cover-480.webp 480w, cover-960.webp 960w, cover-1600.webp 1600w" sizes="(max-width: 760px) calc(100vw - 32px), 700px" alt="Facturas, presupuestos y albaranes que vuelan en desorden y acaban en una fila ordenada, con la primera factura en azul" width="1600" height="900" fetchpriority="high">
+      </figure>
+
+      <!-- ============ CUERPO — sin clases, el CSS apunta a las etiquetas ============ -->
+      <div class="post-content">
+<aside class="post-keypoints">
+    <h2>Puntos clave</h2>
+    <ul>
+      <li><strong>Lo primero no es la herramienta:</strong> es dibujar cómo se trabaja hoy y ver dónde se va el tiempo.</li>
+      <li><strong>Los mejores candidatos</strong> son las tareas que se repiten siempre igual y los avisos que hoy dependen de acordarse.</li>
+      <li><strong>Lo que pide el dueño no siempre va primero:</strong> el orden lo marcan el ahorro, la dificultad, el riesgo y el calendario.</li>
+      <li><strong>Antes de construir, se pregunta:</strong> a veces el programa que ya usas lo hace.</li>
+      <li><strong>Una persona decide:</strong> la automatización propone o avisa.</li>
+    </ul>
+  </aside>
+<nav class="post-toc" aria-label="Tabla de contenidos">
+    <h2>Tabla de contenidos</h2>
+    <ol>
+      <li><a href="#que-procesos-se-pueden-automatizar-y-cuales-no">Qué procesos se pueden automatizar (y cuáles no)</a></li>
+      <li><a href="#primero-se-dibuja-como-se-trabaja-hoy">Primero se dibuja cómo se trabaja hoy</a></li>
+      <li><a href="#donde-se-iba-el-tiempo-en-esta-empresa">Dónde se iba el tiempo en esta empresa</a></li>
+      <li><a href="#por-cual-empezar-lo-que-pidio-el-dueno-no-fue-lo-primero">Por cuál empezar: lo que pidió el dueño no fue lo primero</a></li>
+      <li><a href="#lo-que-vemos-en-la-practica">Lo que vemos en la práctica</a></li>
+    </ol>
+  </nav>
+<p>Cuando una empresa nos pregunta <mark>qué procesos se pueden automatizar en una empresa</mark>, suele esperar una lista de herramientas. La respuesta empieza antes: en mirar cómo se trabaja hoy.</p>
+<p>Lo contamos con un caso real, el diagnóstico que hicimos en 2026 a una empresa mayorista de Tenerife. No decimos su nombre, pero todo lo que sigue pasó de verdad.</p>
+
+<h2 id="que-procesos-se-pueden-automatizar-y-cuales-no">Qué procesos se pueden automatizar (y cuáles no)</h2>
+<p>Los mejores candidatos se parecen en todas las empresas:</p>
+<ul>
+<li><strong>Tareas que se repiten siempre igual:</strong> apuntar cada presupuesto enviado, revisar las facturas del día, archivar justificantes.</li>
+<li><strong>Cruces de datos entre dos sitios:</strong> los cobros del banco con las facturas pendientes del programa.</li>
+<li><strong>Avisos que hoy dependen de acordarse:</strong> llamar a quien no ha contestado un presupuesto.</li>
+<li><strong>Búsquedas en listados enormes:</strong> encontrar el artículo correcto entre miles de referencias. Aquí sí puede entrar la IA.</li>
+</ul>
+<p>Y lo que no conviene automatizar:</p>
+<ul>
+<li><strong>Lo que funciona y da la cara:</strong> el reparto propio, el trato con el cliente, el control de calidad.</li>
+<li><strong>Lo que obliga a cambiar de programa</strong> o a que el equipo trabaje de otra forma.</li>
+<li><strong>Lo que lee texto de cualquiera sin filtro,</strong> como los pedidos que llegan por email: es lo más arriesgado.</li>
+</ul>
+
+<h2 id="primero-se-dibuja-como-se-trabaja-hoy">Primero se dibuja cómo se trabaja hoy</h2>
+<ol>
+<li><strong>Dibujar los procesos de verdad.</strong> En esta empresa fueron 12, en cuatro áreas: captación, ventas, almacén y entrega, y administración. Salieron de dos visitas, una con gerencia y otra con administración y almacén.</li>
+<li><strong>Marcar dónde se va el tiempo.</strong> No donde parece desde fuera, sino donde el equipo dice que algo falla.</li>
+<li><strong>Quitar lo que sobra.</strong> Automatizar un proceso que funciona mal solo hace que falle más rápido.</li>
+<li><strong>Revisar la seguridad de cada pieza:</strong> qué accesos necesita, qué datos toca, de qué depende y cómo se apaga.</li>
+</ol>
+
+<h2 id="donde-se-iba-el-tiempo-en-esta-empresa">Dónde se iba el tiempo en esta empresa</h2>
+<p>La conclusión cabía en una frase: el negocio funciona y se controla bien; el problema no es el negocio, es el tiempo. Se iba en cuatro sitios:</p>
+<ul>
+<li><strong>Los cobros:</strong> cada uno se imprimía, se buscaba en el programa, se marcaba a mano, se imprimía la factura, se grapaba y se punteaba. Si se pasaba uno, se descubría mucho después, buscando por importe en la web del banco.</li>
+<li><strong>Los presupuestos sin seguimiento:</strong> las proformas enviadas no quedaban apuntadas en ningún sitio. Se llamaba a quien no contestaba cuando alguien se acordaba.</li>
+<li><strong>Las líneas a 0 €:</strong> a veces, al facturar, una línea salía a cero y el artículo se entregaba sin cobrarlo.</li>
+<li><strong>Encontrar cada artículo:</strong> cada línea de un presupuesto obligaba a buscar entre miles de artículos.</li>
+</ul>
+
+<h2 id="por-cual-empezar-lo-que-pidio-el-dueno-no-fue-lo-primero">Por cuál empezar: lo que pidió el dueño no fue lo primero</h2>
+<p>Lo primero que nos pidió gerencia fue agilizar los presupuestos:</p>
+<blockquote>«Lo que yo tardo es en buscar el producto que pide.»</blockquote>
+<p>El problema era real, pero el buscador de artículos con IA no fue lo primero del plan. El orden salió de cuatro cosas:</p>
+<ul>
+<li><strong>Lo que se gana:</strong> cuánto tiempo devuelve y cuánto dinero deja de perderse.</li>
+<li><strong>Lo difícil que es:</strong> una regla simple se monta antes que una IA.</li>
+<li><strong>El riesgo:</strong> no es lo mismo leer facturas que tocar datos del banco.</li>
+<li><strong>El calendario:</strong> en su temporada alta no se toca nada.</li>
+</ul>
+<p>Con eso, el orden quedó así, una pieza detrás de otra:</p>
+<ol>
+<li><strong>Aviso de líneas a 0 €:</strong> la más sencilla, con el riesgo más bajo y un ahorro que se ve enseguida.</li>
+<li><strong>Seguimiento automático de presupuestos:</strong> cada proforma queda registrada sola al enviarla y, a los días acordados, llega la lista de las que no tienen respuesta.</li>
+<li><strong>Archivo digital para la gestoría:</strong> cada justificante se guarda con su factura, sin imprimir ni grapar.</li>
+<li><strong>Cruce de cobros con el banco:</strong> la que más tiempo ahorra, pero toca datos bancarios. Va la última, con la seguridad básica ya hecha.</li>
+</ol>
+<p>El buscador de artículos quedó para una segunda fase: es lo más complejo y conviene probarlo con calma, fuera de la temporada alta.</p>
+
+<h2 id="lo-que-vemos-en-la-practica">Lo que vemos en la práctica</h2>
+<ul>
+<li><strong>Pregunta antes de pagar:</strong> lo primero del plan fue preguntar a la empresa de su programa de gestión si ya cruzaba los cobros con el banco. Lo que el programa ya hace no se construye.</li>
+<li><strong>Nada cambia para el equipo:</strong> las cuatro piezas funcionan al lado del programa, con cero cambios en el programa de gestión y en la forma de trabajar.</li>
+<li><strong>Una persona decide:</strong> en todas, la automatización propone o avisa, y la decisión la toma alguien del equipo.</li>
+<li><strong>De una en una:</strong> cada pieza tiene que funcionar sola antes de montar la siguiente. Si se empiezan cuatro cosas a la vez, no se termina ninguna.</li>
+</ul>
+<p>Si quieres saber qué se puede automatizar en tu empresa y en qué orden, es lo que hace nuestro <a href="/consultoria/">diagnóstico de IA para empresas</a>. Y aquí tienes <a href="/automatizacion-procesos-ia/">cómo implantamos la automatización de procesos con IA</a> después.</p>
+      </div>
+
+      <!-- ============ FAQ ============ -->
+      <section class="post-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Hace falta inteligencia artificial para automatizar procesos?</summary>
+          <p>No siempre. En el caso que contamos aquí, las cuatro primeras automatizaciones son reglas sencillas, sin IA. La IA entra después, donde aporta: un buscador de artículos que entiende descripciones que no son exactas y borradores de respuesta a las reseñas de Google.</p>
+        </details>
+        <details>
+          <summary>¿Hay que cambiar de programa de gestión para automatizar?</summary>
+          <p>No necesariamente. Todo lo que se propuso en este caso funciona al lado de su programa actual, sin cambiarlo y sin que el equipo tenga que trabajar de otra forma.</p>
+        </details>
+        <details>
+          <summary>¿Por dónde empiezo si no sé qué automatizar en mi empresa?</summary>
+          <p>Por dibujar cómo se trabaja hoy, proceso a proceso, y apuntar dónde se pierde el tiempo. Con eso delante se ve qué automatizar, qué no y en qué orden. Es lo que hace el diagnóstico AI &amp; Cyber AMG™.</p>
+        </details>
+      </section>
+
+      <!-- ============ AUTOR ============ -->
+      <section class="post-author">
+        <div class="author-avatar" aria-hidden="true"><img src="../../assets/logos/monograma-x.webp" alt="" width="118" height="88" loading="lazy"></div>
+        <div class="author-head">
+          <p class="author-name">AI MANGANELL</p>
+        </div>
+        <p class="author-bio">Consultoría de inteligencia artificial y automatización para empresas en Canarias. Diagnosticamos antes de automatizar: qué falla, qué automatizar y en qué orden.</p>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="post-cta">
+        <h2>¿Quieres saber por dónde empezar en tu empresa?</h2>
+        <p>Así funciona nuestro diagnóstico AI &amp; Cyber AMG™: qué incluye, para quién es y qué te llevas al terminar: un plan ordenado por impacto y riesgo.</p>
+        <a class="btn-acc btn-round" href="/consultoria/">Ver el AI &amp; Cyber AMG™ →</a>
+      </section>
+
+    </article>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-brand-row">
+    <img class="foot-logo" src="../../assets/logos/horizontal-x.webp" srcset="../../assets/logos/horizontal-x-240.webp 1x, ../../assets/logos/horizontal-x.webp 2x" alt="AI MANGANELL" width="469" height="80">
+    <div class="foot-social" role="group" aria-label="Redes sociales">
+      <a href="https://www.linkedin.com/in/alvaromanganell" target="_blank" rel="me noopener" aria-label="LinkedIn de Álvaro Manganell"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <a class="foot-link" href="/legal/privacidad/" data-legal="priv">Política de Privacidad</a>
+    <a class="foot-link" href="/legal/cookies/" data-legal="cookies">Política de Cookies</a>
+    <a class="foot-link" href="/legal/aviso-legal/" data-legal="aviso">Aviso Legal</a>
+    <a class="foot-link foot-link-subtle" href="#" id="reopen-cookies">Configurar cookies</a>
+  </div>
+  <div class="foot-email">
+    <a class="foot-link" href="mailto:contacto@aimanganell.com">contacto@aimanganell.com</a>
+  </div>
+  <div class="foot-symbol">
+    <img src="../../assets/logos/simbolo-a.webp" alt="AI MANGANELL" width="200" height="200">
+  </div>
+  <p class="foot-copy">© 2026 AI MANGANELL, todos los derechos reservados</p>
+</footer>
+
+<!-- ============ COOKIES ============ -->
+<div id="cookie-bar" hidden>
+  <p>Usamos cookies propias y de terceros para mejorar tu experiencia y analizar el tráfico. Consulta nuestra <a href="/legal/cookies/" data-legal="cookies">Política de cookies</a> y la <a href="/legal/privacidad/" data-legal="priv">Política de privacidad</a>.</p>
+  <div class="cookie-btns">
+    <button type="button" class="btn-ghost" id="cookie-reject">Solo esenciales</button>
+    <button type="button" class="btn-acc btn-sm" id="cookie-accept">Aceptar todas</button>
+  </div>
+</div>
+
+<!-- ============ MODAL LEGAL ============ -->
+<div id="legal-modal" hidden>
+  <div class="legal-card" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <button type="button" class="legal-close" aria-label="Cerrar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+    <h2 id="legal-title">Documento legal</h2>
+    <p class="legal-date">ÚLTIMA ACTUALIZACIÓN · AGOSTO 2026</p>
+    <div class="legal-body"><p>Cargando…</p></div>
+  </div>
+</div>
+
+<script src="../../main.js?v=1bc5e955"></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d067786153b4495582964198b53300d6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

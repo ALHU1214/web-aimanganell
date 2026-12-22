@@ -266,9 +266,8 @@ estado final.
 
 ## Menú (22-nov-2026, Álvaro)
 
-**AUTOMATIZACIÓN · AI & CYBER AMG™ · DISEÑO WEB · CONTACTO.** BLOG está fuera
-desde el 21-dic-2026 mientras el blog esté vacío (ver «Blog» más abajo); vuelve
-entre DISEÑO WEB y CONTACTO con el primer artículo. Sin HOME:
+**AUTOMATIZACIÓN · AI & CYBER AMG™ · DISEÑO WEB · BLOG · CONTACTO.** BLOG estuvo fuera
+del 21 al 22-dic-2026, mientras el blog estuvo vacío. Sin HOME:
 el logo lleva a la portada. Automatización va primero porque es lo que busca
 el cliente y lleva al diagnóstico (Álvaro: «que primero vaya automatización y
 que eso dé pie a mi diagnóstico»). El nombre AI & Cyber AMG™ se queda en el
@@ -390,11 +389,14 @@ portada (la fila «Con la seguridad revisada» lleva ahora a /consultoria/), de
 artículos viejos seguían en Google y llevaban a la página de error de GitHub, en
 inglés; ahora llevan a una nuestra con lo que hacemos (rutas absolutas, `noindex`).
 
-**Con el primer artículo bueno:** volver a poner `<a href="/blog/" class="nav-link">BLOG</a>`
-entre DISEÑO WEB y CONTACTO en todas las páginas (y medir el menú de 700 a 1920 px),
-el enlace en `llms.txt` y, si encaja, la tarjeta de /gracias/. Cambiar también la
-descripción de `scripts/blog-index-template.html`, que todavía habla de
-ciberseguridad.
+**Primer artículo publicado el 22-dic-2026** (`que-procesos-automatizar-empresa`): BLOG ha
+vuelto al menú de todas las páginas (medido de 700 a 1920 px: 44 px de hueco como
+poco) y a `llms.txt`. La tarjeta de /gracias/ no se ha repuesto. En la plantilla del
+artículo se quitaron la etiqueta «ESCRITO POR» y el recuadro con resplandor del cierre
+(ahora línea fina y título grande), y las descripciones ya no hablan de ciberseguridad.
+Con un solo artículo, su tarjeta del listado va a lo ancho (`.blog-card:only-child`);
+con dos o más vuelve sola a las columnas. Para que un artículo no salga en Google
+mientras se revisa, `"noindex": true` en su `.post`.
 
 **Cómo se hace a partir de ahora** (cada artículo tiene que cumplir todo):
 
@@ -410,3 +412,11 @@ ciberseguridad.
 6. Se mide en el análisis mensual del día 16
    (`../aeo/clientes/aimanganell/seguimiento-mensual-INTERNA.md`). Si a los tres
    meses no sale por su búsqueda, se reescribe o se quita.
+7. **La portada la hacemos nosotros (22-dic-2026, Álvaro: «hazla tú, no la saques de
+   ningún sitio»).** Ni fotos de clientes, ni bancos de
+   fotos, ni fotos grises de oficina hechas con IA: descartó las tres cosas. Tiene que
+   verse de qué va el artículo. La primera es un dibujo en 3D propio, oscuro y con el
+   azul de la marca: `python scripts/portada-procesos.py salida.jpg` (la escena está en
+   `scripts/portada-procesos.html`). Para el siguiente artículo, partir de ahí.
+8. **Los casos, sin el nombre del cliente (22-dic-2026, Álvaro)** ni pistas que lo delaten
+   (sector exacto, años, cifras, temporada). «Una empresa mayorista de Tenerife» y ya.

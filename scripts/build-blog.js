@@ -507,13 +507,14 @@ function renderPost(template, data, bodyHtml, dateModified, coverVariants, webpV
 
 // Miniatura: en movil ocupa ~110px (recorte de un 16:9 → ~200px de ancho)
 // y en escritorio una columna de ~380px. Las dos primeras tarjetas son lo
-// primero que se ve: sin carga diferida.
-function renderCardHtml(post, indice) {
+// primero que se ve: sin carga diferida. Si solo hay un articulo, su tarjeta
+// va a lo ancho (blog.css, :only-child) y la foto es mas grande.
+function renderCardHtml(post, indice, todos) {
   const { data } = post;
   const width = data.cover.width || 1600;
   const height = data.cover.height || 900;
   const srcset = srcsetWebp(post.webpVariants, `${data.slug}/`);
-  const responsive = srcset ? ` srcset="${srcset}" sizes="(max-width: 640px) 200px, 380px"` : '';
+  const responsive = srcset ? ` srcset="${srcset}" sizes="(max-width: 640px) 200px, ${todos.length === 1 ? '(max-width: 900px) 92vw, 640px' : '380px'}"` : '';
   const carga = indice < 2 ? '' : ' loading="lazy"';
   return (
     `      <a class="blog-card" href="/blog/${data.slug}/" data-category="${escapeHtml(data.category)}">\n` +

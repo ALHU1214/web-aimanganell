@@ -1,0 +1,98 @@
+---
+{
+  "slug": "que-procesos-automatizar-empresa",
+  "title": "Qué procesos se pueden automatizar en una empresa (y por cuál empezar)",
+  "seoTitle": "Qué procesos automatizar en una empresa",
+  "description": "Qué procesos se pueden automatizar en una empresa y en qué orden, con un caso real: el diagnóstico de una empresa mayorista de Tenerife.",
+  "keyword": "qué procesos se pueden automatizar en una empresa",
+  "category": "Automatización",
+  "date": "2026-12-22",
+  "cover": {
+    "src": "que-procesos-automatizar-empresa-cover.jpg",
+    "alt": "Facturas, presupuestos y albaranes que vuelan en desorden y acaban en una fila ordenada, con la primera factura en azul"
+  },
+  "keyPoints": [
+    "<strong>Lo primero no es la herramienta:</strong> es dibujar cómo se trabaja hoy y ver dónde se va el tiempo.",
+    "<strong>Los mejores candidatos</strong> son las tareas que se repiten siempre igual y los avisos que hoy dependen de acordarse.",
+    "<strong>Lo que pide el dueño no siempre va primero:</strong> el orden lo marcan el ahorro, la dificultad, el riesgo y el calendario.",
+    "<strong>Antes de construir, se pregunta:</strong> a veces el programa que ya usas lo hace.",
+    "<strong>Una persona decide:</strong> la automatización propone o avisa."
+  ],
+  "faq": [
+    {
+      "q": "¿Hace falta inteligencia artificial para automatizar procesos?",
+      "a": "No siempre. En el caso que contamos aquí, las cuatro primeras automatizaciones son reglas sencillas, sin IA. La IA entra después, donde aporta: un buscador de artículos que entiende descripciones que no son exactas y borradores de respuesta a las reseñas de Google."
+    },
+    {
+      "q": "¿Hay que cambiar de programa de gestión para automatizar?",
+      "a": "No necesariamente. Todo lo que se propuso en este caso funciona al lado de su programa actual, sin cambiarlo y sin que el equipo tenga que trabajar de otra forma."
+    },
+    {
+      "q": "¿Por dónde empiezo si no sé qué automatizar en mi empresa?",
+      "a": "Por dibujar cómo se trabaja hoy, proceso a proceso, y apuntar dónde se pierde el tiempo. Con eso delante se ve qué automatizar, qué no y en qué orden. Es lo que hace el diagnóstico AI & Cyber AMG™."
+    }
+  ]
+}
+---
+<p>Cuando una empresa nos pregunta <mark>qué procesos se pueden automatizar en una empresa</mark>, suele esperar una lista de herramientas. La respuesta empieza antes: en mirar cómo se trabaja hoy.</p>
+<p>Lo contamos con un caso real, el diagnóstico que hicimos en 2026 a una empresa mayorista de Tenerife. No decimos su nombre, pero todo lo que sigue pasó de verdad.</p>
+
+<h2>Qué procesos se pueden automatizar (y cuáles no)</h2>
+<p>Los mejores candidatos se parecen en todas las empresas:</p>
+<ul>
+<li><strong>Tareas que se repiten siempre igual:</strong> apuntar cada presupuesto enviado, revisar las facturas del día, archivar justificantes.</li>
+<li><strong>Cruces de datos entre dos sitios:</strong> los cobros del banco con las facturas pendientes del programa.</li>
+<li><strong>Avisos que hoy dependen de acordarse:</strong> llamar a quien no ha contestado un presupuesto.</li>
+<li><strong>Búsquedas en listados enormes:</strong> encontrar el artículo correcto entre miles de referencias. Aquí sí puede entrar la IA.</li>
+</ul>
+<p>Y lo que no conviene automatizar:</p>
+<ul>
+<li><strong>Lo que funciona y da la cara:</strong> el reparto propio, el trato con el cliente, el control de calidad.</li>
+<li><strong>Lo que obliga a cambiar de programa</strong> o a que el equipo trabaje de otra forma.</li>
+<li><strong>Lo que lee texto de cualquiera sin filtro,</strong> como los pedidos que llegan por email: es lo más arriesgado.</li>
+</ul>
+
+<h2>Primero se dibuja cómo se trabaja hoy</h2>
+<ol>
+<li><strong>Dibujar los procesos de verdad.</strong> En esta empresa fueron 12, en cuatro áreas: captación, ventas, almacén y entrega, y administración. Salieron de dos visitas, una con gerencia y otra con administración y almacén.</li>
+<li><strong>Marcar dónde se va el tiempo.</strong> No donde parece desde fuera, sino donde el equipo dice que algo falla.</li>
+<li><strong>Quitar lo que sobra.</strong> Automatizar un proceso que funciona mal solo hace que falle más rápido.</li>
+<li><strong>Revisar la seguridad de cada pieza:</strong> qué accesos necesita, qué datos toca, de qué depende y cómo se apaga.</li>
+</ol>
+
+<h2>Dónde se iba el tiempo en esta empresa</h2>
+<p>La conclusión cabía en una frase: el negocio funciona y se controla bien; el problema no es el negocio, es el tiempo. Se iba en cuatro sitios:</p>
+<ul>
+<li><strong>Los cobros:</strong> cada uno se imprimía, se buscaba en el programa, se marcaba a mano, se imprimía la factura, se grapaba y se punteaba. Si se pasaba uno, se descubría mucho después, buscando por importe en la web del banco.</li>
+<li><strong>Los presupuestos sin seguimiento:</strong> las proformas enviadas no quedaban apuntadas en ningún sitio. Se llamaba a quien no contestaba cuando alguien se acordaba.</li>
+<li><strong>Las líneas a 0 €:</strong> a veces, al facturar, una línea salía a cero y el artículo se entregaba sin cobrarlo.</li>
+<li><strong>Encontrar cada artículo:</strong> cada línea de un presupuesto obligaba a buscar entre miles de artículos.</li>
+</ul>
+
+<h2>Por cuál empezar: lo que pidió el dueño no fue lo primero</h2>
+<p>Lo primero que nos pidió gerencia fue agilizar los presupuestos:</p>
+<blockquote>«Lo que yo tardo es en buscar el producto que pide.»</blockquote>
+<p>El problema era real, pero el buscador de artículos con IA no fue lo primero del plan. El orden salió de cuatro cosas:</p>
+<ul>
+<li><strong>Lo que se gana:</strong> cuánto tiempo devuelve y cuánto dinero deja de perderse.</li>
+<li><strong>Lo difícil que es:</strong> una regla simple se monta antes que una IA.</li>
+<li><strong>El riesgo:</strong> no es lo mismo leer facturas que tocar datos del banco.</li>
+<li><strong>El calendario:</strong> en su temporada alta no se toca nada.</li>
+</ul>
+<p>Con eso, el orden quedó así, una pieza detrás de otra:</p>
+<ol>
+<li><strong>Aviso de líneas a 0 €:</strong> la más sencilla, con el riesgo más bajo y un ahorro que se ve enseguida.</li>
+<li><strong>Seguimiento automático de presupuestos:</strong> cada proforma queda registrada sola al enviarla y, a los días acordados, llega la lista de las que no tienen respuesta.</li>
+<li><strong>Archivo digital para la gestoría:</strong> cada justificante se guarda con su factura, sin imprimir ni grapar.</li>
+<li><strong>Cruce de cobros con el banco:</strong> la que más tiempo ahorra, pero toca datos bancarios. Va la última, con la seguridad básica ya hecha.</li>
+</ol>
+<p>El buscador de artículos quedó para una segunda fase: es lo más complejo y conviene probarlo con calma, fuera de la temporada alta.</p>
+
+<h2>Lo que vemos en la práctica</h2>
+<ul>
+<li><strong>Pregunta antes de pagar:</strong> lo primero del plan fue preguntar a la empresa de su programa de gestión si ya cruzaba los cobros con el banco. Lo que el programa ya hace no se construye.</li>
+<li><strong>Nada cambia para el equipo:</strong> las cuatro piezas funcionan al lado del programa, con cero cambios en el programa de gestión y en la forma de trabajar.</li>
+<li><strong>Una persona decide:</strong> en todas, la automatización propone o avisa, y la decisión la toma alguien del equipo.</li>
+<li><strong>De una en una:</strong> cada pieza tiene que funcionar sola antes de montar la siguiente. Si se empiezan cuatro cosas a la vez, no se termina ninguna.</li>
+</ul>
+<p>Si quieres saber qué se puede automatizar en tu empresa y en qué orden, es lo que hace nuestro <a href="/consultoria/">diagnóstico de IA para empresas</a>. Y aquí tienes <a href="/automatizacion-procesos-ia/">cómo implantamos la automatización de procesos con IA</a> después.</p>

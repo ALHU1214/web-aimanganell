@@ -36,6 +36,16 @@
   font-family: var(--font-2); font-size: 13px; letter-spacing: 0;
   color: rgba(232,242,239,.4);
 }
+/* Con un solo artículo, a lo ancho: en una columna de tres dejaba media pantalla vacía */
+@media (min-width: 641px) { .blog-card:only-child { grid-column: 1 / -1; } }
+@media (min-width: 901px) {
+  .blog-card:only-child { flex-direction: row; align-items: stretch; }
+  .blog-card:only-child .blog-card-cover { flex: 0 0 58%; }
+  .blog-card:only-child .blog-card-body { justify-content: center; gap: 16px; padding: 36px 44px; }
+  .blog-card:only-child h2 { font-size: 30px; line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
+  .blog-card:only-child p { flex: none; font-size: 16px; }
+  .blog-card:only-child time { margin-top: 0; padding-top: 0; }
+}
 .blog-empty { padding: 80px 24px; text-align: center; border-radius: 16px; border: 1px dashed rgba(232,242,239,.15); }
 .blog-empty p { margin: 0; font-size: 16px; color: rgba(232,242,239,.55); }
 
@@ -149,8 +159,8 @@
 .post-faq summary:focus-visible { outline: 2px solid var(--acc2); outline-offset: 4px; border-radius: 6px; }
 .post-faq details p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.7; color: rgba(232,242,239,.75); }
 
-/* Autor: monograma (sin texto, para no repetir el nombre) + "Escrito por" y
-   nombre; la bio va debajo. En escritorio el avatar ocupa las dos filas; en
+/* Autor: monograma (sin texto, para no repetir el nombre) y nombre; la bio
+   va debajo. En escritorio el avatar ocupa las dos filas; en
    móvil se queda en la fila del nombre y la bio usa todo el ancho. */
 .post-author {
   margin-top: 56px; display: grid; grid-template-columns: auto 1fr; align-items: center;
@@ -166,17 +176,15 @@
 }
 .author-avatar img { width: 44px; height: auto; }
 .author-head { align-self: end; }
-.author-kicker { margin: 0 0 2px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(232,242,239,.6); }
 .author-name { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
 .author-bio { grid-column: 2; align-self: start; margin: 0; font-size: 14px; line-height: 1.6; color: rgba(232,242,239,.65); }
 
-.post-cta {
-  margin-top: 56px; padding: 44px 40px; border-radius: 18px; text-align: center;
-  border: 2px solid var(--acc); background: rgba(var(--acc-rgb), .06); box-shadow: 0 0 60px rgba(var(--acc-rgb), .2);
-}
-.post-cta h2 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
-.post-cta p { margin: 14px auto 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: rgba(232,242,239,.75); }
-.post-cta .btn-acc { margin-top: 26px; display: inline-flex; padding: 16px 34px; border-radius: 12px; font-size: 16px; }
+/* Cierre: sin recuadro ni resplandor (22-dic-2026). Línea fina y título grande,
+   como los cierres del resto de la web. */
+.post-cta { margin-top: 64px; padding: 56px 0 0; text-align: center; border-top: 1px solid rgba(232,242,239,.14); }
+.post-cta h2 { margin: 0 auto; max-width: 18ch; font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+.post-cta p { margin: 20px auto 0; max-width: 46ch; font-size: 17px; line-height: 1.65; color: rgba(232,242,239,.75); text-wrap: pretty; }
+.post-cta .btn-acc { margin-top: 30px; display: inline-flex; padding: 16px 34px; border-radius: 12px; font-size: 16px; }
 
 .post-content, .legal-body { overflow-wrap: break-word; }
 
@@ -184,7 +192,7 @@
   .post-page, .blog-page { padding-top: 100px; padding-left: 20px; padding-right: 20px; }
   .post-content { font-size: 16.5px; }
   .post-cover { margin-bottom: 32px; }
-  .post-cta { padding: 34px 24px; }
+  .post-cta { margin-top: 48px; padding: 44px 0 0; }
   .post-author { padding: 22px; }
 }
 
