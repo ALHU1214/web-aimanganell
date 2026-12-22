@@ -15,7 +15,7 @@
 .blog-filter-btn:hover { border-color: rgba(var(--acc-rgb),.5); color: var(--ink); }
 .blog-filter-btn.is-active { background: var(--acc); border-color: var(--acc); color: #07100e; }
 
-.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
 .blog-card {
   display: flex; flex-direction: column; border-radius: 16px; overflow: hidden;
   border: 1px solid rgba(232,242,239,.09); background: rgba(232,242,239,.02);

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Portada propia del artículo «Cómo aparecer en Google Maps».
+     Maqueta de una ciudad de papel; una ruta de luz azul recorre las calles hasta un gran marcador
+     de mapa azul, entre otros marcadores pequeños y grises (los demás negocios).
+     Trazado de rayos en la tarjeta gráfica, con la luz de portada-procesos.html.
+     La saca:  python scripts/portada-procesos.py salida.jpg 1600 1200 "" portada-mapa.html -->
+<style>body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search), W=+Q.get('w')||1600, H=+Q.get('h')||900, SPP=+Q.get('spp')||200, TR=+Q.get('trozos')||6;
+let s=+Q.get('caida')||11; const rnd=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}, en=(a,b)=>a+rnd()*(b-a);
+// ---- La ciudad: rejilla de celdas con la altura de cada una (0 = calle) ----
+const N=448, CS=.0625, L=N*CS, X0=-14, Z0=-20, ALT=1.9, PIN=[.62,0,.1];
+const alt=new Float32Array(N*N*4);
+const pon=(x0,z0,x1,z1,h,t)=>{const a=v=>Math.round(v/CS);for(let j=Math.max(0,a(z0-Z0));j<Math.min(N,a(z1-Z0));j++)for(let i=Math.max(0,a(x0-X0));i<Math.min(N,a(x1-X0));i++){alt[(j*N+i)*4]=h;alt[(j*N+i)*4+1]=t}};
+const CX=[],CZ=[];                      // bordes de manzana: [desde, hasta]
+{let x=-14.4;while(x<14){const a=[1.35,1.75,2.1,1.5][CX.length%4];CX.push([x,x+a]);x+=a+(CX.length%4==0?.62:.40)}
+ let z=8.4;while(z>-20){const a=[1.45,1.2,1.7,1.35][CZ.length%4];CZ.push([z-a,z]);z-=a+(CZ.length%3==0?.58:.40)}}
+const enPin=([a,b],v)=>v>a-.2&&v<b+.2, PX=CX.find(b=>enPin(b,PIN[0])), PZ=CZ.find(b=>enPin(b,PIN[2]));
+PIN[0]=(PX[0]+PX[1])/2;PIN[2]=(PZ[0]+PZ[1])/2;
+const solar=(x0,z0,x1,z1,h0,h1,n)=>{const a=x1-x0,b=z1-z0;
+  if(n>0&&Math.max(a,b)>.62&&(n>1||rnd()<.7)){const f=en(.38,.62);if(a>b){solar(x0,z0,x0+a*f,z1,h0,h1,n-1);solar(x0+a*f,z0,x1,z1,h0,h1,n-1)}else{solar(x0,z0,x1,z0+b*f,h0,h1,n-1);solar(x0,z0+b*f,x1,z1,h0,h1,n-1)}return}
+  const h=en(h0,h1)*(rnd()<.16?1.45:1),t=en(.80,1),p=CS;
+  pon(x0,z0,x1,z1,h,t);if(a>.3&&b>.3){pon(x0+p,z0+p,x1-p,z1-p,h-.045,t*.93);
+    if(rnd()<.6){const u=en(x0+p*2,x1-p*5),v=en(z0+p*2,z1-p*4);pon(u,v,u+p*en(2,3.4),v+p*2,h+en(.05,.12),t)}}};
+const PARQ=[],PQ=[[-1,1],[1,-1],[2,2]],iP=CX.indexOf(PX),jP=CZ.indexOf(PZ);
+CX.forEach(bx=>CZ.forEach(bz=>{
+  pon(bx[0],bz[0],bx[1],bz[1],.05,.62);
+  const mx=(bx[0]+bx[1])/2-PIN[0],mz=(bz[0]+bz[1])/2-PIN[2];if(bx===PX&&bz===PZ)return;
+  const g=.09,d=Math.hypot(mx*.8,mz),del=mz>0?1:0;
+  if(PQ.some(([i,j])=>bx===CX[iP+i]&&bz===CZ[jP+j])){PARQ.push([bx,bz]);return}
+  const cen=Math.exp(-Math.pow((mz+7.5)/4.2,2))*Math.exp(-Math.pow((mx+2)/7,2));
+  const h0=del?.16:.24+cen*.35,h1=del?.42:.62+cen*.95;solar(bx[0]+g,bz[0]+g,bx[1]-g,bz[1]-g,h0,h1,3);
+}));
+// ---- Árboles de maqueta: bolas en las esquinas de la plaza y en dos parques ----
+const ARB=[], GA=6;
+for(const[a,b]of[[.14,.14],[.86,.14],[.14,.86],[.86,.86],[.5,.12],[.12,.5]])ARB.push([PX[0]+(PX[1]-PX[0])*a,PZ[0]+(PZ[1]-PZ[0])*b,en(.085,.12)]);
+PARQ.forEach(([bx,bz])=>{const ya=[];for(let k=0;k<12;k++){let m,md=-1;for(let j=0;j<20;j++){const q=[en(bx[0]+.17,bx[1]-.17),en(bz[0]+.17,bz[1]-.17),en(.085,.14)],e=Math.min(9,...ya.map(a=>Math.hypot(a[0]-q[0],a[1]-q[1])));if(e>md){md=e;m=q}}ya.push(m)}ya.sort((a,b)=>a[0]-b[0]);ARB.push(...ya)});
+const ARG=[];for(let k=0;k<ARB.length;k+=GA){const g=ARB.slice(k,k+GA),m=[0,1].map(i=>g.reduce((s,a)=>s+a[i],0)/g.length);ARG.push([m[0],.2,m[1],Math.max(...g.map(a=>Math.hypot(a[0]-m[0],a[1]-m[1])))+.32])}
+// ---- La ruta: por el centro de las calles, hasta la plaza del marcador ----
+const cX=i=>(CX[i][1]+CX[i+1][0])/2, cZ=i=>(CZ[i+1][1]+CZ[i][0])/2, iX=CX.indexOf(PX), iZ=CZ.indexOf(PZ);
+const RUTA=[[cX(iX-3),9.5],[cX(iX-3),cZ(iZ-2)],[cX(iX-2),cZ(iZ-2)],[cX(iX-2),cZ(iZ-1)],[PIN[0],cZ(iZ-1)],[PIN[0],PIN[2]+.12]];
+// ---- Marcadores: x, y, z, tamaño, giro ----
+const cima=(x,z)=>alt[(Math.round((z-Z0)/CS)*N+Math.round((x-X0)/CS))*4]||0;
+const PINS=[[PIN[0],.05,PIN[2],1.02,-.42],...[[-2.62,-.35,.30,-.35],[-1.05,-3.7,.31,-.3],[2.95,-2.35,.31,-.55],[3.42,.62,.27,-.3],[-4.3,-3.6,.33,.1],[5.5,-5.2,.35,-.4],[1.5,-7.2,.36,-.2]].map(([x,z,t,g])=>[x,cima(x,z),z,t,g])];
+const fl=v=>{const t=(+v).toFixed(5);return t};
+const v4=a=>`vec4(${a.map(fl).join(',')})`;
+const FS=`#version 300 es
+precision highp float;precision highp int;uniform sampler2D A;uniform highp sampler2D S;uniform int F;uniform vec2 R;out vec4 O;
+uint st;float r(){st=st*747796405u+2891336453u;uint w=((st>>((st>>28u)+4u))^st)*277803737u;w=(w>>22u)^w;return float(w)/4294967296.;}
+const vec2 G0=vec2(${fl(X0)},${fl(Z0)});const float CS=${fl(CS)},LL=${fl(L)},ALT=${fl(ALT)};
+const int NP=${PINS.length},NR=${RUTA.length},NA=${ARB.length},NGA=${ARG.length};float gh;
+const vec3 AR[NA]=vec3[NA](${ARB.map(a=>`vec3(${a.map(fl).join(',')})`).join(',')});
+const vec4 AG[NGA]=vec4[NGA](${ARG.map(v4).join(',')});
+const vec4 P[NP]=vec4[NP](${PINS.map(p=>v4(p.slice(0,4))).join(',')});
+const vec2 PG[NP]=vec2[NP](${PINS.map(p=>`vec2(${fl(Math.cos(p[4]))},${fl(Math.sin(p[4]))})`).join(',')});
+const vec2 RU[NR]=vec2[NR](${RUTA.map(p=>`vec2(${p.map(fl).join(',')})`).join(',')});
+const vec3 AZ=vec3(.004,.115,.92);
+struct H{float t;vec3 n;vec3 c;vec3 e;int m;};
+// Cajas de la ciudad, celda a celda
+bool ciudad(vec3 o,vec3 d,float mx,out float t,out vec3 n,out float ti){
+  vec3 iv=1./d,a=(vec3(G0.x,0.,G0.y)-o)*iv,b=(vec3(G0.x+LL,ALT,G0.y+LL)-o)*iv,lo=min(a,b),hi=max(a,b);
+  float te=max(max(lo.x,lo.y),max(lo.z,0.)),tf=min(min(hi.x,hi.y),min(hi.z,mx));if(te>=tf)return false;
+  vec3 ne=lo.x>=lo.y&&lo.x>=lo.z?vec3(-sign(d.x),0.,0.):lo.z>=lo.y?vec3(0.,0.,-sign(d.z)):vec3(0.,1.,0.);
+  vec2 q=(o.xz+d.xz*(te+1e-5)-G0)/CS;ivec2 c=clamp(ivec2(floor(q)),ivec2(0),ivec2(${N-1})),sg=ivec2(sign(d.xz));
+  vec2 dt=abs(CS/d.xz),tm=((vec2(c)+vec2(max(sg,ivec2(0))))*CS+G0-o.xz)/d.xz;
+  for(int i=0;i<900;i++){vec2 h=texelFetch(S,c,0).rg;
+    if(h.x>0.){if(te>0.&&o.y+d.y*te<h.x){t=te;n=ne;ti=h.y;gh=h.x;return t>1e-4;}
+      if(d.y<0.){float th=(h.x-o.y)*iv.y;if(th>=te&&th<=min(tm.x,tm.y)&&th<mx){t=th;n=vec3(0,1,0);ti=h.y;return true;}}}
+    if(tm.x<tm.y){te=tm.x;tm.x+=dt.x;c.x+=sg.x;ne=vec3(-float(sg.x),0.,0.);}else{te=tm.y;tm.y+=dt.y;c.y+=sg.y;ne=vec3(0.,0.,-float(sg.y));}
+    if(te>tf||c.x<0||c.y<0||c.x>=${N}||c.y>=${N})return false;}
+  return false;}
+// Marcador: gota extruida con el canto redondeado y un disco blanco
+float gota(vec2 p,float r1,float r2,float h){p.x=abs(p.x);float b=(r1-r2)/h,a=sqrt(1.-b*b),k=dot(p,vec2(-b,a));if(k<0.)return length(p)-r1;if(k>a*h)return length(p-vec2(0,h))-r2;return dot(p,vec2(a,b))-r1;}
+float ext(float d2,float z,float g,float rr){vec2 w=vec2(d2+rr,abs(z)-g+rr);return min(max(w.x,w.y),0.)+length(max(w,0.))-rr;}
+vec2 pin(vec3 p){float a=ext(max(gota(p.xy-vec2(0,.05),.05,1.,2.15),.47-length(p.xy-vec2(0,2.2))),p.z,.30,.11);float b=ext(length(p.xy-vec2(0,2.2))-.49,p.z,.15,.03);return a<b?vec2(a,0):vec2(b,1);}
+bool chin(int k,vec3 o,vec3 d,float mx,out float t,out vec3 n,out float m){
+  vec3 q=(o-P[k].xyz)/P[k].w;vec2 g=PG[k];q=vec3(q.x*g.x-q.z*g.y,q.y,q.x*g.y+q.z*g.x);vec3 e=vec3(d.x*g.x-d.z*g.y,d.y,d.x*g.y+d.z*g.x);
+  vec3 c=q-vec3(0,1.6,0);float b=dot(c,e),cc=dot(c,c)-1.68*1.68,D=b*b-cc;if(D<0.)return false;D=sqrt(D);float s=max(-b-D,.004),f=min(-b+D,mx/P[k].w);
+  for(int i=0;i<90&&s<f;i++){vec2 h=pin(q+e*s);if(h.x<.0009){vec3 x=q+e*s;vec2 z=vec2(.0012,0);
+      n=normalize(vec3(pin(x+z.xyy).x-pin(x-z.xyy).x,pin(x+z.yxy).x-pin(x-z.yxy).x,pin(x+z.yyx).x-pin(x-z.yyx).x));
+      n=vec3(n.x*g.x+n.z*g.y,n.y,-n.x*g.y+n.z*g.x);m=h.y;t=s*P[k].w;return true;}s+=max(h.x,.0008);}
+  return false;}
+bool arbol(vec3 o,vec3 d,float mx,out float t,out vec3 n){t=mx;bool si=false;n=vec3(0.,1.,0.);
+  for(int j=0;j<NGA;j++){vec3 q=o-AG[j].xyz;float b=dot(q,d),cc=dot(q,q)-AG[j].w*AG[j].w;if(cc>0.&&(b>0.||b*b<cc))continue;
+    for(int k=j*${GA};k<min(NA,j*${GA}+${GA});k++){vec3 a=AR[k],e=o-vec3(a.x,.06+a.z*1.25,a.y);float f=dot(e,d),g=dot(e,e)-a.z*a.z,D=f*f-g;if(D<0.)continue;D=sqrt(D);float s=-f-D;if(s<1e-3)s=-f+D;if(s>1e-3&&s<t){t=s;n=normalize(e+d*s);si=true;}}}
+  return si;}
+float ruta(vec2 p){float m=1e9;for(int i=0;i<NR-1;i++){vec2 a=p-RU[i],b=RU[i+1]-RU[i];m=min(m,length(a-b*clamp(dot(a,b)/dot(b,b),0.,1.)));}return m;}
+const vec3 ER=vec3(.012,.42,3.9);
+H lanza(vec3 o,vec3 d){H h;h.t=1e9;h.m=0;h.e=vec3(0);float t;vec3 n;float x;
+  if(d.y<0.){float g=-o.y/d.y;if(g>1e-3){h.t=g;h.n=vec3(0,1,0);h.m=1;}}
+  if(ciudad(o,d,h.t,t,n,x)){h.t=t;h.n=n;h.m=2;h.c=vec3(.82,.80,.77)*x;
+    if(abs(n.y)<.5&&gh>.2){vec3 q=o+d*t;float a=abs(n.x)>.5?q.z:q.x;vec2 g=vec2(a/.125,(q.y-.05)/.135),z=fract(g);float al=(q.y-.05)/.135;
+      if(z.x>.26&&z.x<.74&&z.y>.30&&z.y<.80&&q.y<gh-.075){vec2 k=floor(g)+floor(q.xz*n.xz*8.)*7.;float u=fract(sin(dot(k,vec2(12.9898,78.233)))*43758.5453);h.c*=vec3(.20,.24,.32);if(u<.10)h.e=vec3(1.75,.98,.36)*(.55+u*6.);}}}
+  if(arbol(o,d,h.t,t,n)){h.t=t;h.n=n;h.m=2;h.c=vec3(.50,.56,.60);}
+  for(int k=0;k<NP;k++)if(chin(k,o,d,h.t,t,n,x)){h.t=t;h.n=n;h.m=3;bool az=k==0;
+    h.c=x>.5?(az?vec3(.86):vec3(.16,.18,.21)):az?AZ:vec3(.62,.64,.67);h.e=az?(x>.5?vec3(.03):vec3(.0,.012,.085)):vec3(0);}
+  if(h.m==1||(h.m==2&&h.n.y>.5&&o.y+d.y*h.t<.06)){vec3 q=o+d*h.t;float a=ruta(q.xz);if(h.m==1)h.c=vec3(.012,.017,.028);
+    if(a<.058){h.e=ER;h.c=vec3(.02);}
+    float c=length(q.xz-P[0].xz);if(abs(c-.52)<.022)h.e=ER*.55;}
+  return h;}
+bool tapa(vec3 o,vec3 d,float mx){float t,x;vec3 n;for(int k=0;k<NP;k++)if(chin(k,o,d,mx,t,n,x))return true;if(arbol(o,d,mx,t,n))return true;return ciudad(o,d,mx,t,n,x);}
+const vec3 LD[3]=vec3[3](vec3(.50,.66,.74),vec3(-.70,.42,-.66),vec3(-.25,1.,.25));
+const vec3 LC[3]=vec3[3](vec3(12.2,10.7,8.8),vec3(1.5,4.6,15.),vec3(.26,.38,.66));
+const float LB[3]=float[3](.26,.42,.80);
+vec3 luz(int i,vec3 d){return LC[i]*smoothstep(LB[i],LB[i]*.68,acos(clamp(dot(d,normalize(LD[i])),-1.,1.)));}
+vec3 fondo(vec3 d){float a=exp(-pow(length(vec2(atan(d.x,-d.z)-.05,(d.y+.03)*1.5))/.55,2.));return vec3(.0025,.0050,.0105)+vec3(.006,.036,.125)*a;}
+vec3 cosh_(vec3 n){float a=6.2831853*r(),z=r()*2.-1.,s=sqrt(1.-z*z);return normalize(n+vec3(cos(a)*s,sin(a)*s,z)*.999);}
+vec3 cono(vec3 w,float cb,float x,float y){float c=mix(1.,cb,x),s=sqrt(max(0.,1.-c*c)),a=6.2831853*y;vec3 u=normalize(cross(abs(w.y)<.9?vec3(0,1,0):vec3(1,0,0),w)),v=cross(w,u);return normalize(w*c+u*cos(a)*s+v*sin(a)*s);}
+void main(){st=uint(gl_FragCoord.x)+uint(gl_FragCoord.y)*4096u;r();st^=uint(F)*2654435769u;r();r();
+  float LR=0.;for(int i=0;i<NR-1;i++)LR+=length(RU[i+1]-RU[i]);
+  vec3 ro=vec3(-2.7,5.0,9.4),ta=vec3(.18,1.22,.0),w=normalize(ta-ro),u=normalize(cross(w,vec3(0,1,0))),v=cross(u,w);
+  vec2 p=(gl_FragCoord.xy+vec2(r(),r())-.5*R)/R.y;vec3 d=normalize(w*1.92+u*p.x+v*p.y);
+  float foco=(dot(vec3(P[0].x,1.9,P[0].z)-ro,w)-.15)/dot(d,w);vec3 fp=ro+d*foco;float an=6.2831853*r(),ra=sqrt(r())*.115;ro+=(u*cos(an)+v*sin(an))*ra;d=normalize(fp-ro);
+  vec3 L=vec3(0),T_=vec3(1);bool esp=true;
+  for(int b=0;b<6;b++){H h=lanza(ro,d);
+    if(h.m==0){L+=T_*fondo(d);if(esp&&b>0)for(int i=0;i<3;i++)L+=T_*luz(i,d)*(i==1?.5:1.);break;}
+    if(b==0&&h.t<900.&&r()>exp(-max(h.t-13.5,0.)/7.5)){L+=T_*fondo(vec3(d.x,.0,d.z));break;}
+    if(esp||h.m>1)L+=T_*h.e;vec3 q=ro+d*h.t,n=h.n;if(h.m<3&&h.e.b>1.)break;
+    float co=pow(1.-max(dot(n,-d),0.),5.),fr=h.m==1?.05+.95*co:h.m==3?.045+.80*co:.018+.15*co;
+    float pe=h.m==1?max(fr,.35):h.m==3?max(fr,.25):fr;
+    if(r()<pe){T_*=fr/pe;float ru=h.m==1?.07:h.m==3?.025:.35;d=normalize(reflect(d,n)+(cosh_(n)-n)*ru);if(dot(d,n)<=0.)break;ro=q+n*2e-3;esp=true;continue;}
+    T_*=(1.-fr)/(1.-pe)*h.c;ro=q+n*2e-3;
+    float x=r();int i=x<.55?0:x<.85?1:2;float pi_=i==0?.55:i==1?.30:.15,cb=cos(LB[i]);vec3 ld=cono(normalize(LD[i]),cb,r(),r());float nl=dot(n,ld);
+    if(nl>0.&&!tapa(ro,ld,1e3))L+=T_*luz(i,ld)*nl*2.*(1.-cb)/pi_;
+    {float a=r()*LR;vec2 g=RU[0];for(int j=0;j<NR-1;j++){float l=length(RU[j+1]-RU[j]);if(a<=l){g=mix(RU[j],RU[j+1],a/l);vec2 k=normalize(RU[j+1]-RU[j]);g+=vec2(-k.y,k.x)*(r()-.5)*.116;break;}a-=l;}
+      vec3 z=vec3(g.x,.004,g.y)-ro;float D=dot(z,z),dd=sqrt(D);z/=dd;float c1=dot(n,z),c2=-z.y;if(c1>0.&&c2>0.&&!tapa(ro,z,dd-.06))L+=T_*ER*c1*c2*LR*.116/(3.14159*max(D,.02));}
+    d=cosh_(n);esp=false;
+    if(b>1){float m=max(T_.r,max(T_.g,T_.b));if(r()>m)break;T_/=m;}
+  }
+  L=min(L,vec3(12));if(any(isnan(L))||any(isinf(L)))L=vec3(0);O=vec4(L,1)+(F>0?texelFetch(A,ivec2(gl_FragCoord.xy),0):vec4(0));}`;
+const FIN=`#version 300 es
+precision highp float;uniform sampler2D A;uniform vec2 R;out vec4 O;
+vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){ivec2 i=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(A,i,0);vec3 c=a.rgb/a.a,g=vec3(0);float w=0.;int e=max(1,int(R.x/270.));
+  for(int x=-16;x<=16;x++)for(int y=-16;y<=16;y++){vec4 b=texelFetch(A,clamp(i+ivec2(x,y)*e,ivec2(0),ivec2(R)-1),0);float k=exp(-float(x*x+y*y)/60.);g+=b.rgb/b.a*k;w+=k;}
+  c=mix(c,g/w,.10);c=aces(c*1.0);c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.28);
+  vec2 q=gl_FragCoord.xy/R-.5;c*=1.-dot(q,q)*.55;
+  float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;O=vec4(c+n*.010,1);}`;
+(async()=>{
+  c.width=W;c.height=H;const gl=c.getContext('webgl2',{preserveDrawingBuffer:true});gl.getExtension('EXT_color_buffer_float');
+  const prog=f=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{const s=gl.createShader(t);gl.shaderSource(s,x);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p};
+  const tex=(w,h,d)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,w,h,0,gl.RGBA,gl.FLOAT,d);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);return t};
+  const P=prog(FS),Z=prog(FIN),S=tex(N,N,alt),tt=[tex(W,H,null),tex(W,H,null)],fb=tt.map(t=>{const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return f});
+  gl.viewport(0,0,W,H);const U=(p,n)=>gl.getUniformLocation(p,n),b=(i,t)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)};
+  gl.useProgram(P);['A','S'].forEach((n,i)=>gl.uniform1i(U(P,n),i));gl.uniform2f(U(P,'R'),W,H);b(1,S);
+  for(let i=0;i<SPP;i++){gl.bindFramebuffer(gl.FRAMEBUFFER,fb[(i+1)%2]);b(0,tt[i%2]);gl.uniform1i(U(P,'F'),i);
+    // A trozos: si una pasada entera tarda más de 2 s, Windows corta la tarjeta gráfica y sale negra
+    gl.enable(gl.SCISSOR_TEST);for(let y=0;y<TR;y++){gl.scissor(0,Math.floor(H*y/TR),W,Math.ceil(H/TR)+1);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,new Float32Array(4))}gl.disable(gl.SCISSOR_TEST);
+    if(gl.isContextLost())throw Error('La tarjeta gráfica ha cortado el dibujo en la pasada '+i);await new Promise(r=>setTimeout(r))}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(Z);gl.uniform1i(U(Z,'A'),0);gl.uniform2f(U(Z,'R'),W,H);b(0,tt[SPP%2]);gl.drawArrays(gl.TRIANGLES,0,3);
+  const x=gl.getExtension('WEBGL_debug_renderer_info');window.gpu=x&&gl.getParameter(x.UNMASKED_RENDERER_WEBGL);window.listo=1;
+})().catch(e=>{window.fallo=String(e.stack||e);window.listo=1});
+</script>

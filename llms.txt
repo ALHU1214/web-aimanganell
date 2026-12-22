@@ -35,12 +35,15 @@ Fundador: Álvaro Manganell González.
   seguridad e implantar lo que sale del diagnóstico, por fases.
 - [Diseño web](https://aimanganell.com/diseno-web/): webs, imagen de marca y fichas de Google que
   hemos hecho para negocios de Tenerife, con enlace a cada web en directo.
-- [Blog](https://aimanganell.com/blog/): artículos sobre inteligencia artificial y automatización
-  para empresas, con casos reales de negocios de Canarias.
+- [Blog](https://aimanganell.com/blog/): artículos sobre inteligencia artificial, automatización
+  y posicionamiento en Google para empresas.
 - [Contacto](https://aimanganell.com/contacto-aimanganell/): formulario y correo.
 
 ## Artículos
 
+- [Cómo aparecer en Google Maps](https://aimanganell.com/blog/como-aparecer-en-google-maps/):
+  crear y verificar el perfil de empresa en Google, elegir la categoría y pedir reseñas, con
+  ejemplos según el negocio.
 - [Qué procesos se pueden automatizar en una empresa](https://aimanganell.com/blog/que-procesos-automatizar-empresa/):
   qué procesos se pueden automatizar y en qué orden, con el caso real del diagnóstico de una
   empresa mayorista de Tenerife.

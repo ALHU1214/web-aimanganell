@@ -395,7 +395,8 @@ poco) y a `llms.txt`. La tarjeta de /gracias/ no se ha repuesto. En la plantilla
 artículo se quitaron la etiqueta «ESCRITO POR» y el recuadro con resplandor del cierre
 (ahora línea fina y título grande), y las descripciones ya no hablan de ciberseguridad.
 Con un solo artículo, su tarjeta del listado va a lo ancho (`.blog-card:only-child`);
-con dos o más vuelve sola a las columnas. Para que un artículo no salga en Google
+con dos se reparten el ancho y con tres o más van en columnas. El filtro por categoría
+no sale hasta que haya 7 artículos. Para que un artículo no salga en Google
 mientras se revisa, `"noindex": true` en su `.post`.
 
 **Cómo se hace a partir de ahora** (cada artículo tiene que cumplir todo):
@@ -417,6 +418,14 @@ mientras se revisa, `"noindex": true` en su `.post`.
    fotos, ni fotos grises de oficina hechas con IA: descartó las tres cosas. Tiene que
    verse de qué va el artículo. La primera es un dibujo en 3D propio, oscuro y con el
    azul de la marca: `python scripts/portada-procesos.py salida.jpg` (la escena está en
-   `scripts/portada-procesos.html`). Para el siguiente artículo, partir de ahí.
+   `scripts/portada-procesos.html`). La segunda, con la misma luz y el mismo azul:
+   `scripts/portada-mapa.html` (maqueta de ciudad con un marcador de mapa; se saca con
+   `python scripts/portada-procesos.py salida.jpg 1600 700 "" portada-mapa.html`, unos
+   4 minutos). Para el siguiente artículo, partir de ellas: que se note que son serie.
 8. **Los casos, sin el nombre del cliente (22-dic-2026, Álvaro)** ni pistas que lo delaten
    (sector exacto, años, cifras, temporada). «Una empresa mayorista de Tenerife» y ya.
+9. **Nuestra propia ficha o web no se pone de caso (22-dic-2026, Álvaro: «no pongas el
+   ejemplo de nosotros, pon ejemplos»)**: ni nuestros puestos en Google ni nuestras reseñas.
+   Se explica con ejemplos de negocios corrientes (una pizzería, un fontanero…), que se vea
+   que son ejemplos y no clientes. Si no hay un caso de cliente que contar, vale con esto
+   en lugar de la regla 3.
