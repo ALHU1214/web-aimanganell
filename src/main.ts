@@ -10,6 +10,7 @@ import { initMenuMovil } from './modules/menu-movil';
 import { initParticulas } from './modules/particulas';
 import { initTrabajos, initVistaPrevia, initIndiceTrabajos, initTestimonios } from './modules/trabajos';
 import { initPasosAutomatizacion, initFlujoAutomatizacion, initOpcionesAutomatizacion } from './modules/automatizacion';
+import { initClicsContacto } from './modules/clics-contacto';
 import { config } from './config';
 
 /* ============================================================
@@ -28,6 +29,7 @@ import { config } from './config';
   initPaginaGracias(CFG);
   initModalLegal();
   initGestionCookies(CFG);
+  initClicsContacto();   // correo, teléfono y WhatsApp
   initScrollReveal();
   initMenuMovil();
   initParticulas();
